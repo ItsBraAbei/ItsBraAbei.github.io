@@ -9,13 +9,13 @@
    THEME VARIABLES & RESET
 ========================================================= */
 :root {
-  --bg-dark: #07090e;
-  --card-bg: rgba(15, 23, 42, 0.65);
-  --card-border: rgba(255, 255, 255, 0.08);
+  --bg-dark: #0b0f19;
+  --card-bg: rgba(255, 255, 255, 0.035);
+  --card-border: rgba(255, 255, 255, 0.1);
   --card-hover-border: rgba(56, 189, 248, 0.4);
   --accent-cyan: #38bdf8;
-  --accent-purple: #a855f7;
-  --accent-emerald: #10b981;
+  --accent-purple: #c084fc;
+  --accent-emerald: #2dd4bf;
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   --radius-lg: 20px;
@@ -36,7 +36,7 @@ body {
   background-color: var(--bg-dark);
   background-image: 
     radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
+    radial-gradient(at 100% 100%, rgba(192, 132, 252, 0.08) 0px, transparent 50%);
   color: var(--text-main);
   min-height: 100vh;
   padding: 48px 20px 60px;
@@ -209,7 +209,7 @@ body {
   font-size: 0.7rem;
   font-weight: 600;
   color: var(--accent-emerald);
-  background: rgba(16, 185, 129, 0.1);
+  background: rgba(45, 212, 191, 0.1);
   padding: 3px 8px;
   border-radius: 12px;
 }
@@ -668,7 +668,7 @@ body {
 <section class="edu-section" aria-labelledby="eduTitle">
   <div class="section-head">
     <h2 id="eduTitle">Education</h2>
-    <p>Postgraduate study and professional training</p>
+    <p>Postgraduate study and professional training in data</p>
   </div>
 
   <div class="edu-grid">
@@ -828,7 +828,7 @@ body {
         </div>
         <div class="badge-img-wrapper">
           <div class="badge-glow"></div>
-          <img src="badges/verified-certificate.png" data-remote="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/141478563" data-badge="CERT|ACCREDIBLE" data-color="#a855f7" alt="Verified Certificate" referrerpolicy="no-referrer" decoding="async">
+          <img src="badges/verified-certificate.png" data-remote="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/141478563" data-badge="CERT|ACCREDIBLE" data-color="#c084fc" alt="Verified Certificate" referrerpolicy="no-referrer" decoding="async">
         </div>
         <div class="card-body">
           <h4>Verified Certificate</h4>
@@ -840,29 +840,7 @@ body {
         </div>
       </a>
 
-      <!-- BADGE 2: MCE -->
-      <a href="https://www.credly.com/badges/3c1a21d4-4841-4956-bc70-9c1a127e8236" target="_blank" rel="noopener noreferrer" class="badge-card" data-category="microsoft">
-        <div class="card-header-tag">
-          <span class="platform-tag">Microsoft</span>
-          <span class="verified-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Verified
-          </span>
-        </div>
-        <div class="badge-img-wrapper">
-          <div class="badge-glow"></div>
-          <img src="badges/microsoft-certified-educator.png" data-remote="https://images.credly.com/size/680x680/images/54f7ea40-48bc-4217-b398-b81bae6de175/MCE.png" data-badge="MCE|MICROSOFT" data-color="#38bdf8" alt="Microsoft Certified Educator" referrerpolicy="no-referrer" decoding="async">
-        </div>
-        <div class="card-body">
-          <h4>Microsoft Certified Educator</h4>
-          <p>Technology Literacy for Educators</p>
-        </div>
-        <div class="verify-btn-pill">
-          <span>Verify Credential</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-        </div>
-      </a>
-
-      <!-- BADGE 3: GOOGLE DATA ANALYTICS -->
+            <!-- BADGE 3: GOOGLE DATA ANALYTICS -->
       <a href="https://www.credly.com/badges/a2362cc5-3348-43dc-bc8e-71a203ac3a3b" target="_blank" rel="noopener noreferrer" class="badge-card" data-category="google">
         <div class="card-header-tag">
           <span class="platform-tag">Google</span>
@@ -872,7 +850,7 @@ body {
         </div>
         <div class="badge-img-wrapper">
           <div class="badge-glow"></div>
-          <img src="badges/google-data-analytics.png" data-remote="https://images.credly.com/size/680x680/images/d41de2b7-cbc2-47ec-bcf1-ebecbe83872f/GCC_badge_DA_1000x1000.png" data-badge="GDA|GOOGLE" data-color="#10b981" alt="Google Data Analytics" referrerpolicy="no-referrer" decoding="async">
+          <img src="badges/google-data-analytics.png" data-remote="https://images.credly.com/size/680x680/images/d41de2b7-cbc2-47ec-bcf1-ebecbe83872f/GCC_badge_DA_1000x1000.png" data-badge="GDA|GOOGLE" data-color="#2dd4bf" alt="Google Data Analytics" referrerpolicy="no-referrer" decoding="async">
         </div>
         <div class="card-body">
           <h4>Google Data Analytics</h4>
@@ -938,7 +916,7 @@ body {
         </div>
         <div class="badge-img-wrapper">
           <div class="badge-glow"></div>
-          <img src="badges/mysql-skill-badge.png" data-remote="https://analystbuilder.com/badges/mysql/ef123312fc0193b80a6d15681d53a86a718d60e4b74d4cf270ca15c9f8b91e07.png" data-badge="MYSQL|SKILL" data-color="#10b981" alt="MySQL skill badge" referrerpolicy="no-referrer" decoding="async">
+          <img src="badges/mysql-skill-badge.png" data-remote="https://analystbuilder.com/badges/mysql/ef123312fc0193b80a6d15681d53a86a718d60e4b74d4cf270ca15c9f8b91e07.png" data-badge="MYSQL|SKILL" data-color="#2dd4bf" alt="MySQL skill badge" referrerpolicy="no-referrer" decoding="async">
           <svg class="badge-svg logo-fallback" hidden role="img" aria-label="MySQL logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#00618A" d="M117.688 98.242c-6.973-.191-12.297.461-16.852 2.379-1.293.547-3.355.559-3.566 2.18.711.746.82 1.859 1.387 2.777 1.086 1.754 2.922 4.113 4.559 5.352 1.789 1.348 3.633 2.793 5.551 3.961 3.414 2.082 7.223 3.27 10.504 5.352 1.938 1.23 3.859 2.777 5.75 4.164.934.684 1.563 1.75 2.773 2.18v-.195c-.637-.812-.801-1.93-1.387-2.777l-2.578-2.578c-2.52-3.344-5.719-6.281-9.117-8.719-2.711-1.949-8.781-4.578-9.91-7.73l-.199-.199c1.922-.219 4.172-.914 5.949-1.391 2.98-.797 5.645-.59 8.719-1.387l4.164-1.187v-.793c-1.555-1.594-2.664-3.707-4.359-5.152-4.441-3.781-9.285-7.555-14.273-10.703-2.766-1.746-6.184-2.883-9.117-4.363-.988-.496-2.719-.758-3.371-1.586-1.539-1.961-2.379-4.449-3.566-6.738-2.488-4.793-4.93-10.023-7.137-15.066-1.504-3.437-2.484-6.828-4.359-9.91-9-14.797-18.687-23.73-33.695-32.508-3.195-1.867-7.039-2.605-11.102-3.57l-6.543-.395c-1.332-.555-2.715-2.184-3.965-2.977C16.977 3.52 4.223-3.312.539 5.672-1.785 11.34 4.016 16.871 6.09 19.746c1.457 2.012 3.32 4.273 4.359 6.539.688 1.492.805 2.984 1.391 4.559 1.438 3.883 2.695 8.109 4.559 11.695.941 1.816 1.98 3.727 3.172 5.352.727.996 1.98 1.438 2.18 2.973-1.227 1.715-1.297 4.375-1.984 6.543-3.098 9.77-1.926 21.91 2.578 29.137 1.383 2.223 4.641 6.98 9.117 5.156 3.918-1.598 3.043-6.539 4.164-10.902.254-.988.098-1.715.594-2.379v.199l3.57 7.133c2.641 4.254 7.324 8.699 11.297 11.699 2.059 1.555 3.68 4.242 6.344 5.152v-.199h-.199c-.516-.805-1.324-1.137-1.98-1.781-1.551-1.523-3.277-3.414-4.559-5.156-3.613-4.902-6.805-10.27-9.711-15.855-1.391-2.668-2.598-5.609-3.77-8.324-.453-1.047-.445-2.633-1.387-3.172-1.281 1.988-3.172 3.598-4.164 5.945-1.582 3.754-1.789 8.336-2.375 13.082-.348.125-.195.039-.398.199-2.762-.668-3.73-3.508-4.758-5.949-2.594-6.164-3.078-16.09-.793-23.191.59-1.836 3.262-7.617 2.18-9.316-.516-1.691-2.219-2.672-3.172-3.965-1.18-1.598-2.355-3.703-3.172-5.551-2.125-4.805-3.113-10.203-5.352-15.062-1.07-2.324-2.875-4.676-4.359-6.738-1.645-2.289-3.484-3.977-4.758-6.742-.453-.984-1.066-2.559-.398-3.566.215-.684.516-.969 1.191-1.191 1.148-.887 4.352.297 5.547.793 3.18 1.32 5.832 2.578 8.527 4.363 1.289.855 2.598 2.512 4.16 2.973h1.785c2.789.641 5.914.195 8.523.988 4.609 1.402 8.738 3.582 12.488 5.949 11.422 7.215 20.766 17.48 27.156 29.734 1.027 1.973 1.473 3.852 2.379 5.945 1.824 4.219 4.125 8.559 5.941 12.688 1.816 4.113 3.582 8.27 6.148 11.695 1.348 1.801 6.551 2.766 8.918 3.766 1.66.699 4.379 1.43 5.949 2.379 3 1.809 5.906 3.965 8.723 5.945 1.402.992 5.73 3.168 5.945 4.957zm-88.605-75.52c-1.453-.027-2.48.156-3.566.395v.199h.195c.695 1.422 1.918 2.34 2.777 3.566l1.98 4.164.199-.195c1.227-.867 1.789-2.25 1.781-4.363-.492-.52-.562-1.164-.992-1.785-.562-.824-1.66-1.289-2.375-1.98zm0 0"/></svg>
         </div>
         <div class="card-body">
@@ -961,7 +939,7 @@ body {
         </div>
         <div class="badge-img-wrapper wide">
           <div class="badge-glow"></div>
-          <img src="badges/power-bi-certificate.png" data-remote="https://ik.imagekit.io/d3ejrh60s/prod/certificates/c02403c2-1363-4925-a6c9-d83458c4f1b3/e5e474f5-4276-4b01-a4ab-c09207886249/cert-W506QVVERO-8FREC.png?tr=c-maintain_ratio%2Cfo-auto" data-badge="PBI|POWER BI" data-color="#10b981" alt="Power BI Desktop for Business Intelligence certificate" referrerpolicy="no-referrer" decoding="async">
+          <img src="badges/power-bi-certificate.png" data-remote="https://ik.imagekit.io/d3ejrh60s/prod/certificates/c02403c2-1363-4925-a6c9-d83458c4f1b3/e5e474f5-4276-4b01-a4ab-c09207886249/cert-W506QVVERO-8FREC.png?tr=c-maintain_ratio%2Cfo-auto" data-badge="PBI|POWER BI" data-color="#2dd4bf" alt="Power BI Desktop for Business Intelligence certificate" referrerpolicy="no-referrer" decoding="async">
         </div>
         <div class="card-body">
           <h4>Power BI Desktop for Business Intelligence</h4>
@@ -983,7 +961,7 @@ body {
         </div>
         <div class="badge-img-wrapper">
           <div class="badge-glow"></div>
-          <img src="badges/python-skill-badge.png" data-remote="https://analystbuilder.com/badges/python/3bc0f63d5be2eb12a5ed2481a9ab40025c167b7cbd420a0e22830761e53a84ea.png" data-badge="PYTHON|SKILL" data-color="#10b981" alt="Python skill badge" referrerpolicy="no-referrer" decoding="async">
+          <img src="badges/python-skill-badge.png" data-remote="https://analystbuilder.com/badges/python/3bc0f63d5be2eb12a5ed2481a9ab40025c167b7cbd420a0e22830761e53a84ea.png" data-badge="PYTHON|SKILL" data-color="#2dd4bf" alt="Python skill badge" referrerpolicy="no-referrer" decoding="async">
           <svg class="badge-svg logo-fallback" hidden role="img" aria-label="Python logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><linearGradient id="Python-python-original-a" gradientUnits="userSpaceOnUse" x1="70.252" y1="1237.476" x2="170.659" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#5A9FD4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="Python-python-original-b" gradientUnits="userSpaceOnUse" x1="209.474" y1="1098.811" x2="173.62" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFE873"/></linearGradient><path fill="url(#Python-python-original-a)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" transform="translate(0 10.26)"/><path fill="url(#Python-python-original-b)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" transform="translate(0 10.26)"/><radialGradient id="Python-python-original-c" cx="1825.678" cy="444.45" r="26.743" gradientTransform="matrix(0 -.24 -1.055 0 532.979 557.576)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B8B8B8" stop-opacity=".498"/><stop offset="1" stop-color="#7F7F7F" stop-opacity="0"/></radialGradient><path opacity=".444" fill="url(#Python-python-original-c)" d="M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z"/></svg>
         </div>
         <div class="card-body">
@@ -1006,7 +984,7 @@ body {
         </div>
         <div class="badge-img-wrapper">
           <div class="badge-glow"></div>
-          <img src="badges/r-skill-badge.png" data-remote="https://analystbuilder.com/badges/r/0ccb7da50956a4f1777ea5475f8f872976c128f26044a444dadb94d0fa426933.png" data-badge="R|SKILL" data-color="#10b981" alt="R skill badge" referrerpolicy="no-referrer" decoding="async">
+          <img src="badges/r-skill-badge.png" data-remote="https://analystbuilder.com/badges/r/0ccb7da50956a4f1777ea5475f8f872976c128f26044a444dadb94d0fa426933.png" data-badge="R|SKILL" data-color="#2dd4bf" alt="R skill badge" referrerpolicy="no-referrer" decoding="async">
           <svg class="badge-svg logo-fallback" hidden role="img" aria-label="R logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="R-a" x1=".741" x2="590.86" y1="3.666" y2="593.79" gradientTransform="matrix(.2169 0 0 .14527 -.16 14.112)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cbced0"/><stop offset="1" stop-color="#84838b"/></linearGradient><linearGradient id="R-b" x1="301.03" x2="703.07" y1="151.4" y2="553.44" gradientTransform="matrix(.17572 0 0 .17931 -.16 14.112)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#276dc3"/><stop offset="1" stop-color="#165caa"/></linearGradient></defs><path fill="url(#R-a)" fill-rule="evenodd" d="M64 100.38c-35.346 0-64-19.19-64-42.863 0-23.672 28.654-42.863 64-42.863s64 19.19 64 42.863c0 23.672-28.654 42.863-64 42.863zm9.796-68.967c-26.866 0-48.646 13.119-48.646 29.303 0 16.183 21.78 29.303 48.646 29.303s46.693-8.97 46.693-29.303c0-20.327-19.827-29.303-46.693-29.303z"/><path fill="url(#R-b)" fill-rule="evenodd" d="M97.469 81.033s3.874 1.169 6.124 2.308c.78.395 2.132 1.183 3.106 2.219a8.388 8.388 0 0 1 1.42 2.04l15.266 25.74-24.674.01-11.537-21.666s-2.363-4.06-3.817-5.237c-1.213-.982-1.73-1.331-2.929-1.331h-5.862l.004 28.219-21.833.009V41.26h43.844s19.97.36 19.97 19.359c0 18.999-19.082 20.413-19.082 20.413zm-9.497-24.137-13.218-.009-.006 12.258 13.224-.005s6.124-.019 6.124-6.235c0-6.34-6.124-6.009-6.124-6.009z"/></svg>
         </div>
         <div class="card-body">
@@ -1076,7 +1054,7 @@ function makeFallbackBadge(img) {
           font-weight="800" font-size="${main.length > 3 ? 20 : 26}" letter-spacing="1"></text>
     <text x="60" y="80" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-family="Inter, system-ui, sans-serif"
           font-weight="700" font-size="8.5" letter-spacing="1.5"></text>
-    <circle cx="94" cy="94" r="11" fill="#10b981" stroke="#07090e" stroke-width="3"/>
+    <circle cx="94" cy="94" r="11" fill="#10b981" stroke="#0b0f19" stroke-width="3"/>
     <path d="m89 94 3.5 3.5L99 91" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   const texts = svg.querySelectorAll('text');
   texts[0].textContent = main;          // textContent keeps the label safe
