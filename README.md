@@ -1,17 +1,11 @@
-# Badge images (optional)
+# Evans Kweku Parbie — Portfolio
 
-Save your badge images in this folder with these exact names and the
-certifications page will show them automatically:
+Personal portfolio website, hosted with GitHub Pages at https://itsbraabei.github.io
 
-- verified-certificate.png
-- microsoft-certified-educator.png
-- google-data-analytics.png
-- mos-expert.png
-- mos-associate.png
-- power-bi-certificate.png
-- mysql-skill-badge.png
-- python-skill-badge.png
-- r-skill-badge.png
+| Page | What it shows |
+|---|---|
+| `index.html` | Data intro: roles, toolkit and contact |
+| `projects.html` | 7 interactive data case studies (Power BI, Excel, MySQL, SQL Server, Python, R, Apache Spark) |
+| `certifications.html` | Education and data certifications |
 
-If an image is missing, the page loads it from the badge website instead,
-or draws a simple badge.
+Each page is a single self-contained HTML file with no build step.
