@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evans Parbie — Interactive Data Portfolio</title>
+<meta name="description" content="Interactive case studies by Evans Parbie: Apache Spark & R Shiny, Power BI, Excel, MySQL automation, SQL Server database design and Python EDA.">
+<meta property="og:title" content="Evans Parbie — Interactive Data Portfolio">
+<meta property="og:description" content="7 end-to-end data analytics, BI and engineering projects with live interactive metrics.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base: #05070d;
+    --card-surface: rgba(13, 19, 36, 0.88);
+    --card-elevated: rgba(22, 31, 58, 0.85);
+    --border-subtle: rgba(255, 255, 255, 0.12);
+    --cyan: #00f5d4;
+    --blue: #00bbf9;
+    --violet: #9b5de5;
+    --magenta: #f15bb5;
+    --gold: #fee440;
+    --emerald: #10b981;
+    --text-bright: #ffffff;
+    --text-body: #e2e8f0;
+    --text-muted: #94a3b8;
+    --radius-xl: 22px;
+    --radius-md: 14px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --transition: all 0.35s var(--ease);
+    --mono: 'Fira Code', 'JetBrains Mono', Consolas, ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-base);
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(155, 93, 229, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(0, 245, 212, 0.18) 0%, transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(241, 91, 181, 0.15) 0%, transparent 48%);
+    background-attachment: fixed;
+    color: var(--text-bright);
+    padding: 28px 16px 60px;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button { font: inherit; }
+  code { font-family: var(--mono); font-size: 0.92em; }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* =========================================================
+     HEADER & CONTROLS
+  ========================================================= */
+  .hero-header { text-align: center; margin-bottom: 34px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 30px;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(0, 245, 212, 0.1);
+    border: 1px solid rgba(0, 245, 212, 0.35);
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+    font-weight: 900; letter-spacing: -0.03em; line-height: 1.15;
+    background: linear-gradient(90deg, #ffffff 10%, var(--cyan) 50%, var(--magenta) 90%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    margin-bottom: 12px;
+  }
+
+  .hero-sub {
+    font-size: 1rem; color: var(--text-body);
+    max-width: 720px; margin: 0 auto 24px; line-height: 1.6;
+  }
+
+  .controls-bar {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;
+  }
+
+  .filter-pills {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 6px; border-radius: 40px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .filter-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 9px 16px; border-radius: 30px;
+    font-size: 0.83rem; font-weight: 700; cursor: pointer;
+    transition: var(--transition);
+  }
+  .filter-btn:hover { color: #fff; }
+  .filter-btn .count {
+    font-size: 0.7rem; padding: 1px 7px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: #05070d;
+    box-shadow: 0 4px 18px rgba(0, 245, 212, 0.4);
+  }
+  .filter-btn[aria-pressed="true"] .count { background: rgba(5, 7, 13, 0.18); }
+
+  .search-box { position: relative; min-width: 260px; flex: 0 1 300px; }
+  .search-box input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-subtle);
+    color: #fff;
+    padding: 11px 38px 11px 38px;
+    border-radius: 30px; font-size: 0.85rem; outline: none;
+    transition: var(--transition);
+  }
+  .search-box input::placeholder { color: var(--text-muted); }
+  .search-box input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.18); }
+  .search-box input::-webkit-search-cancel-button { display: none; }
+  .search-box .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--cyan); pointer-events: none;
+  }
+  .search-clear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 26px; height: 26px; border-radius: 50%;
+    border: none; background: rgba(255, 255, 255, 0.08); color: var(--text-body);
+    cursor: pointer; line-height: 1; font-size: 0.9rem;
+  }
+  .search-clear:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .results-meta {
+    margin-top: 14px; font-size: 0.8rem; color: var(--text-muted); min-height: 1.2em;
+  }
+
+  .empty-state {
+    text-align: center; padding: 48px 20px;
+    border: 1px dashed var(--border-subtle); border-radius: var(--radius-xl);
+    color: var(--text-body);
+  }
+  .empty-state button {
+    margin-top: 14px; padding: 8px 18px; border-radius: 20px; border: none; cursor: pointer;
+    font-weight: 700; color: #05070d; background: linear-gradient(135deg, var(--cyan), var(--blue));
+  }
+
+  /* =========================================================
+     PROJECT CARDS
+  ========================================================= */
+  .projects-grid { display: flex; flex-direction: column; gap: 30px; }
+
+  .project-card {
+    position: relative;
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .project-card[hidden] { display: none; }
+
+  .project-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--card-gradient, linear-gradient(90deg, var(--cyan), var(--violet)));
+  }
+
+  .project-card[data-theme="bi"]     { --card-gradient: linear-gradient(90deg, #00f5d4, #00bbf9, #9b5de5); --card-accent: #00f5d4; --card-glow: rgba(0, 245, 212, 0.16); }
+  .project-card[data-theme="retail"] { --card-gradient: linear-gradient(90deg, #fee440, #f15bb5, #9b5de5); --card-accent: #fee440; --card-glow: rgba(254, 228, 64, 0.14); }
+  .project-card[data-theme="sql"]    { --card-gradient: linear-gradient(90deg, #00bbf9, #9b5de5, #f15bb5); --card-accent: #00bbf9; --card-glow: rgba(0, 187, 249, 0.16); }
+  .project-card[data-theme="python"] { --card-gradient: linear-gradient(90deg, #f15bb5, #fee440, #00f5d4); --card-accent: #f15bb5; --card-glow: rgba(241, 91, 181, 0.16); }
+  .project-card[data-theme="spark"]  { --card-gradient: linear-gradient(90deg, #9b5de5, #f15bb5, #00f5d4); --card-accent: #9b5de5; --card-glow: rgba(155, 93, 229, 0.18); }
+  .project-card[data-theme="db"]     { --card-gradient: linear-gradient(90deg, #10b981, #00f5d4, #00bbf9); --card-accent: #10b981; --card-glow: rgba(16, 185, 129, 0.16); }
+
+  .project-card:hover {
+    border-color: var(--card-accent, var(--cyan));
+    box-shadow: 0 28px 60px -10px rgba(0, 0, 0, 0.75), 0 0 32px var(--card-glow, rgba(0, 245, 212, 0.14));
+  }
+
+  .card-top {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+
+  .domain-badge {
+    font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+    padding: 5px 14px; border-radius: 20px;
+    color: #05070d; background: var(--card-gradient);
+  }
+
+  .meta-tag {
+    font-size: 0.78rem; font-weight: 600; color: var(--text-body);
+    background: rgba(255, 255, 255, 0.07);
+    padding: 5px 12px; border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .card-title {
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    font-weight: 800; letter-spacing: -0.02em; line-height: 1.25;
+    color: #ffffff; margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 0.96rem; color: var(--text-body); line-height: 1.65; margin-bottom: 22px;
+  }
+
+  /* KPI STRIP */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin-bottom: 24px;
+  }
+  .kpi-tile {
+    background: var(--card-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    transition: var(--transition);
+  }
+  .kpi-tile:hover { border-color: var(--card-accent, var(--cyan)); transform: translateY(-3px); }
+  .kpi-num {
+    font-size: 1.42rem; font-weight: 900;
+    color: var(--card-accent, var(--cyan));
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-lbl { font-size: 0.76rem; color: var(--text-muted); margin-top: 3px; font-weight: 600; }
+
+  /* =========================================================
+     WORKSPACE TABS
+  ========================================================= */
+  .workspace-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 12px; margin-bottom: 20px;
+  }
+  .w-tab {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-body);
+    padding: 8px 16px; border-radius: 10px;
+    font-size: 0.83rem; font-weight: 700; cursor: pointer;
+    transition: var(--transition);
+  }
+  .w-tab:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .w-tab[aria-selected="true"] {
+    background: var(--card-accent, var(--cyan));
+    color: #05070d; border-color: transparent;
+    box-shadow: 0 4px 14px var(--card-glow, rgba(0, 245, 212, 0.3));
+  }
+
+  .w-panel { animation: slideUp 0.3s ease forwards; }
+  .w-panel[hidden] { display: none; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CHART BOX */
+  .chart-box {
+    background: rgba(7, 10, 20, 0.75);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+  .chart-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+  }
+  .chart-title { font-size: 0.86rem; font-weight: 700; color: #fff; }
+  .chart-note { font-size: 0.74rem; color: var(--text-muted); margin-top: 10px; }
+
+  .mini-toggle-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mini-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-body);
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    transition: 0.2s;
+  }
+  .mini-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+  .mini-btn[aria-pressed="true"] { background: var(--card-accent, var(--cyan)); color: #05070d; }
+
+  .bar-row { margin-bottom: 11px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-meta {
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 0.8rem; margin-bottom: 5px; color: var(--text-body); font-weight: 600;
+  }
+  .bar-meta span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: #fff; }
+  .bar-track { height: 10px; background: rgba(255, 255, 255, 0.08); border-radius: 8px; overflow: hidden; }
+  .bar-fill {
+    height: 100%; width: 0; border-radius: 8px;
+    background: var(--card-gradient);
+    transition: width 0.7s var(--ease);
+  }
+
+  /* INSIGHT STATS (mixed-unit findings) */
+  .insight-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+  }
+  .insight {
+    padding: 14px 16px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid var(--card-accent, var(--cyan));
+  }
+  .insight-num { font-size: 1.6rem; font-weight: 900; color: var(--card-accent, var(--cyan)); }
+  .insight-txt { font-size: 0.82rem; color: var(--text-body); line-height: 1.5; margin-top: 4px; }
+
+  /* SQL STEPPER */
+  .stepper-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .step-pill {
+    padding: 6px 12px; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 700;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-body); cursor: pointer; transition: 0.2s;
+  }
+  .step-pill:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .step-pill[aria-pressed="true"] { background: var(--blue); color: #05070d; border-color: var(--blue); }
+
+  .stepper-nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+
+  .sql-code-view {
+    background: #03050a;
+    border: 1px solid rgba(0, 187, 249, 0.3);
+    border-radius: 10px; padding: 14px;
+    font-family: var(--mono); font-size: 0.8rem;
+    color: #7dd3fc; line-height: 1.55;
+    overflow-x: auto; margin-bottom: 10px;
+    white-space: pre;
+  }
+  .sql-code-view .kw { color: #f472b6; font-weight: 600; }
+  .sql-code-view .str { color: #fde68a; }
+  .sql-code-view .cm { color: #64748b; font-style: italic; }
+
+  .step-result-banner {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    padding: 10px 14px; border-radius: 8px;
+    font-size: 0.82rem; font-weight: 600;
+  }
+
+  /* SCHEMA EXPLORER */
+  .schema-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px; margin-bottom: 12px;
+  }
+  .schema-node {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 10px 12px;
+    cursor: pointer; transition: 0.2s; text-align: center; color: inherit;
+  }
+  .schema-node:hover, .schema-node[aria-pressed="true"] {
+    border-color: var(--emerald);
+    background: rgba(16, 185, 129, 0.16);
+    transform: translateY(-2px);
+  }
+  .schema-node strong { display: block; font-size: 0.84rem; color: #fff; }
+  .schema-node span { font-size: 0.72rem; color: var(--cyan); }
+  .schema-node.related { border-color: rgba(16, 185, 129, 0.5); border-style: dashed; }
+
+  .schema-detail {
+    background: #03050a;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 10px; padding: 12px 14px;
+    font-size: 0.83rem; color: var(--text-body); line-height: 1.7;
+  }
+  .schema-detail code {
+    display: inline-block; margin: 2px 2px; padding: 1px 7px; border-radius: 5px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .schema-detail code.pk { color: var(--gold); }
+  .schema-detail code.fk { color: var(--cyan); }
+  .schema-detail p { margin-top: 6px; color: var(--text-muted); }
+
+  /* PYTHON HISTOGRAM */
+  .py-svg-wrap {
+    width: 100%; background: #04060c;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px; padding: 12px;
+  }
+  .py-svg-wrap svg { display: block; width: 100%; height: auto; max-height: 240px; }
+
+  .prose-panel { font-size: 0.9rem; line-height: 1.65; color: var(--text-body); }
+
+  /* FOOTER & TECH TAGS */
+  .card-footer {
+    margin-top: 22px; padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .tech-list { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tech-chip {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border-subtle);
+    color: #fff; padding: 5px 12px; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+  }
+  .tech-chip:hover { background: var(--card-accent, var(--cyan)); color: #05070d; }
+
+  .doc-cta-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 17px; border-radius: 10px;
+    font-size: 0.82rem; font-weight: 800; text-decoration: none;
+    color: #05070d; background: var(--card-gradient);
+    box-shadow: 0 4px 16px var(--card-glow, rgba(0, 245, 212, 0.25));
+    transition: var(--transition);
+  }
+  .doc-cta-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+  .site-footer { margin-top: 40px; text-align: center; font-size: 0.8rem; color: var(--text-muted); line-height: 1.9; }
+
+
+
+  /* =========================================================
+     DASHBOARD & CHART COMPONENTS
+  ========================================================= */
+  .overview {
+    text-align: left; margin: 0 auto 26px;
+    background: var(--card-surface); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl); padding: 24px;
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.55);
+  }
+  .ov-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .ov-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .ov-stats .kpi-num { color: var(--cyan); }
+  .ov-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: 16px; }
+  #ovDonut .donut-wrap { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
+  #ovDonut .donut { max-width: 170px; }
+  #ovDonut .legend { width: 100%; }
+  #ovDonut .legend li { padding: 4px 8px; }
+  .chart-hint { font-size: 0.74rem; color: var(--text-muted); }
+  .chart-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tbl-btn { margin-left: 4px; }
+
+  .viz-tip {
+    position: fixed; z-index: 100; pointer-events: none; max-width: 260px;
+    background: #0b1022; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px;
+    padding: 8px 11px; font-size: 0.76rem; color: var(--text-muted);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    opacity: 0; transition: opacity 0.12s;
+  }
+  .viz-tip.on { opacity: 1; }
+  .viz-tip strong { display: block; font-size: 0.95rem; color: #fff; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+  .viz-tip .key { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.78rem; color: var(--text-body); margin-bottom: 12px; }
+  .legend-row span { display: inline-flex; align-items: center; gap: 7px; }
+  .key-line { display: inline-block; width: 16px; height: 2px; border-radius: 2px; }
+  .key-ring { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #b89600; }
+  .key-null { display: inline-block; width: 0; height: 12px; border-left: 2px dashed var(--text-muted); }
+
+  /* Donut */
+  .donut-wrap { display: grid; grid-template-columns: minmax(150px, 210px) 1fr; gap: 20px; align-items: center; }
+  .donut { width: 100%; height: auto; overflow: visible; }
+  .donut-seg { transition: stroke-width 0.2s, opacity 0.2s; outline: none; animation: fadeIn 0.6s ease; }
+  .donut-seg.hl, .donut-seg:focus-visible { stroke-width: 30; }
+  .donut-seg.dim { opacity: 0.3; }
+  .donut-num, .donut-lbl { pointer-events: none; }
+  .donut-num { fill: #fff; font-size: 24px; font-weight: 900; }
+  .donut-lbl { fill: var(--text-muted); font-size: 11px; font-weight: 600; }
+  .legend { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .legend li { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--text-body); padding: 6px 8px; border-radius: 8px; transition: background 0.15s; }
+  .legend li.hl { background: rgba(255, 255, 255, 0.07); }
+  .legend .val { margin-left: auto; font-weight: 700; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pickable { cursor: pointer; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* 100% stacked bars */
+  .stack-row { margin-bottom: 14px; }
+  .stack-track { display: flex; gap: 2px; height: 28px; border-radius: 6px; overflow: hidden; background: rgba(255, 255, 255, 0.04); }
+  .seg {
+    width: 0; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.74rem; font-weight: 800; color: #05070d; white-space: nowrap; overflow: hidden;
+    transition: width 0.7s var(--ease), filter 0.15s; outline: none;
+  }
+  .seg:first-child { border-radius: 4px 0 0 4px; }
+  .seg:last-child { border-radius: 0 4px 4px 0; }
+  .seg:hover, .seg:focus-visible { filter: brightness(1.25); }
+
+  /* Columns, lines, histogram shared SVG text */
+  .col-svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+  .col-bar { fill: var(--card-accent, var(--cyan)); transform-box: fill-box; transform-origin: bottom; animation: grow 0.7s var(--ease); outline: none; transition: filter 0.15s; }
+  .col-bar.derived { fill-opacity: 0.45; stroke: var(--card-accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .col-bar:hover, .col-bar:focus-visible { filter: brightness(1.25); }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .col-val { fill: #fff; font-size: 12px; font-weight: 800; }
+  .tick { fill: var(--text-muted); font-size: 10px; }
+  .tick.strong { fill: #fff; font-weight: 700; }
+  .axis { stroke: rgba(255, 255, 255, 0.2); }
+  .grid { stroke: rgba(255, 255, 255, 0.07); }
+
+  .multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .mini-panel { background: #04060c; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px 12px 4px; }
+  .mini-panel figcaption { font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+  .mini-panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .ln { fill: none; stroke-width: 2; stroke-linejoin: round; }
+  .pt { stroke: #04060c; stroke-width: 2; }
+  .imp { fill: #04060c; stroke: #b89600; stroke-width: 2.5; }
+  .pt-lbl { fill: #fff; font-size: 11px; font-weight: 800; }
+  .null-line { stroke: var(--text-muted); stroke-dasharray: 3 4; }
+  .null-txt { font-style: italic; }
+  .hit { fill: transparent; outline: none; cursor: default; }
+  .hit:focus-visible { stroke: var(--cyan); stroke-width: 1.5; }
+  .py-svg-wrap rect { outline: none; transition: filter 0.15s; }
+  .py-svg-wrap rect:hover, .py-svg-wrap rect:focus-visible { filter: brightness(1.25); }
+
+  /* Table view */
+  .table-scroll { overflow-x: auto; }
+  .viz-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; color: var(--text-body); }
+  .viz-table th, .viz-table td { padding: 7px 10px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+  .viz-table th { color: var(--text-muted); font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .viz-table td.num { text-align: right; font-variant-numeric: tabular-nums; color: #fff; }
+
+  /* Skills matrix */
+  .matrix { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+  .matrix th, .matrix td { padding: 6px 3px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .matrix thead th { color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+  .matrix tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+  .matrix tbody th { text-align: left; }
+  .matrix-proj {
+    display: inline-flex; align-items: center; gap: 8px; background: none; border: none;
+    color: var(--text-body); font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; padding: 2px 4px; border-radius: 6px;
+  }
+  .matrix-proj:hover { color: #fff; text-decoration: underline; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.12); vertical-align: middle; }
+  .dot.on { border-color: transparent; outline: none; }
+  .dot.on:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+  .matrix tfoot th { text-align: left; color: var(--text-muted); font-weight: 600; }
+  .matrix tfoot td { color: #fff; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  /* Scheduler simulation */
+  .sched { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; }
+  .sched-ring { width: 100%; height: auto; }
+  .ring-track { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 9; }
+  .ring-prog { fill: none; stroke: var(--blue); stroke-width: 9; stroke-linecap: round; }
+  .ring-num { fill: #fff; font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .ring-lbl { fill: var(--text-muted); font-size: 9px; }
+  .sim-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .sim-stats div { background: rgba(255, 255, 255, 0.04); border-radius: 10px; padding: 10px 12px; }
+  .sim-stats span { display: block; font-size: 0.72rem; color: var(--text-muted); }
+  .sim-stats .sim-n { font-size: 1.15rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+  .sim-log { list-style: none; font-family: var(--mono); font-size: 0.74rem; color: #6ee7b7; background: #03050a; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 10px 12px; min-height: 118px; }
+  .sim-log li { padding: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sim-log li:first-child { color: #fff; animation: fadeIn 0.4s ease; }
+  .sim-log li:not(:first-child) { opacity: 0.6; }
+
+  /* ER diagram */
+  .erd-svg { display: block; width: 100%; height: auto; margin-bottom: 12px; }
+  .erd-edge { stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.5; transition: stroke 0.2s, stroke-width 0.2s; }
+  .erd-edge.on { stroke: var(--emerald); stroke-width: 2.5; }
+  .erd-node { cursor: pointer; outline: none; }
+  .erd-node rect { fill: #0d1324; stroke: rgba(255, 255, 255, 0.18); stroke-width: 1.2; transition: fill 0.2s, stroke 0.2s; }
+  .erd-node:hover rect, .erd-node[aria-pressed="true"] rect { fill: #0f2a26; stroke: var(--emerald); stroke-width: 2; }
+  .erd-node.related rect { stroke: var(--emerald); stroke-dasharray: 5 3; }
+  .erd-node:focus-visible rect { stroke: var(--cyan); stroke-width: 2.5; }
+  .erd-name { fill: #fff; font-size: 14px; font-weight: 800; pointer-events: none; }
+  .erd-sub { fill: var(--cyan); font-size: 11px; pointer-events: none; }
+  @media (min-width: 701px) { .erd-fallback { display: none; } }
+  @media (max-width: 700px) { .erd-svg { display: none; } }
+
+  .project-card { scroll-margin-top: 16px; }
+  .project-card.flash { animation: flash 1.4s ease; }
+  @keyframes flash { 0%, 60% { border-color: var(--card-accent); box-shadow: 0 0 0 2px var(--card-accent), 0 0 40px var(--card-glow); } }
+
+  @media (max-width: 820px) {
+    .ov-grid { grid-template-columns: minmax(0, 1fr); }
+    .ov-stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .donut-wrap { grid-template-columns: 1fr; justify-items: center; }
+    .donut { max-width: 190px; }
+    .legend { width: 100%; }
+    .sched { grid-template-columns: 1fr; justify-items: center; }
+    .sched-ring { max-width: 140px; }
+    .sched > div { width: 100%; }
+    .sim-stats { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .project-card { padding: 22px 16px; }
+    .search-box { flex-basis: 100%; }
+    .filter-pills { border-radius: 20px; }
+    .filter-btn { padding: 8px 12px; }
+    .card-footer { flex-direction: column; align-items: stretch; }
+    .doc-cta-btn { justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="back-home" href="./" style="position:fixed;top:14px;left:14px;z-index:50;padding:7px 14px;border-radius:999px;font:600 0.8rem Inter,system-ui,sans-serif;color:#e2e8f0;background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.15);text-decoration:none;">← Home</a>
+
+<div class="container">
+
+  <!-- HEADER & LIVE FILTER / SEARCH -->
+  <header class="hero-header">
+    <div class="hero-eyebrow">Interactive Case Studies • Evans Parbie</div>
+    <h1 class="hero-title">Data Analytics, BI &amp; Engineering Projects</h1>
+    <p class="hero-sub">Explore live interactive metrics, distributed Spark pipelines, SQL transformation workflows, 3NF relational schemas, and statistical visualizations across <span id="projectTotal">7</span> end-to-end projects.</p>
+
+    <section class="overview" aria-labelledby="ovTitle">
+      <h2 class="ov-title" id="ovTitle">Portfolio at a glance</h2>
+      <div class="ov-stats">
+        <div class="kpi-tile"><div class="kpi-num">7</div><div class="kpi-lbl">End-to-end projects</div></div>
+        <div class="kpi-tile"><div class="kpi-num">4</div><div class="kpi-lbl">Languages · SQL, Python, R, DAX</div></div>
+        <div class="kpi-tile"><div class="kpi-num">7</div><div class="kpi-lbl">Platforms · Spark, Shiny, Power BI, Excel, MySQL, SQL Server, Jupyter</div></div>
+        <div class="kpi-tile"><div class="kpi-num">2007–2022</div><div class="kpi-lbl">Span of data analysed</div></div>
+      </div>
+      <div class="ov-grid">
+        <div class="chart-box" id="ovDonut"></div>
+        <div class="chart-box" id="ovMatrix"></div>
+      </div>
+    </section>
+
+    <div class="controls-bar">
+      <div class="filter-pills" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn" data-filter="all" aria-pressed="true">All Projects</button>
+        <button class="filter-btn" data-filter="bi" aria-pressed="false">BI &amp; Dashboards</button>
+        <button class="filter-btn" data-filter="spark" aria-pressed="false">Big Data &amp; Spark</button>
+        <button class="filter-btn" data-filter="sql" aria-pressed="false">SQL &amp; Databases</button>
+        <button class="filter-btn" data-filter="python" aria-pressed="false">Python Data Science</button>
+      </div>
+
+      <div class="search-box" role="search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <label for="projectSearch" class="sr-only">Search projects</label>
+        <input type="search" id="projectSearch" placeholder="Search Spark, R Shiny, SQL, Python..." autocomplete="off">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>✕</button>
+      </div>
+    </div>
+    <p class="results-meta" id="resultsMeta" aria-live="polite"></p>
+  </header>
+
+  <main class="projects-grid" id="projectsGrid">
+
+    <!-- =========================================================
+         1. BIG DATA ANALYTICS DASHBOARD (APACHE SPARK & R SHINY)
+    ========================================================= -->
+    <article class="project-card" id="spark-shiny" data-category="spark" data-theme="spark" data-keywords="apache spark r shiny sparklyr tidyverse ggplot2 dbplyr big data systematic sampling loess">
+      <div class="card-top">
+        <span class="domain-badge">Big Data &amp; Distributed Computing • Apache Spark</span>
+        <span class="meta-tag">R Shiny Reactive Platform • 50,000+ Transactions</span>
+      </div>
+      <h2 class="card-title">Big Data Analytics Dashboard: Real-Time E-Commerce Sales Intelligence</h2>
+      <p class="card-desc">End-to-end distributed business intelligence platform built with Apache Spark (sparklyr) and R Shiny, featuring 1% systematic sampling, multi-dimensional filtering, LOESS time-series smoothing, and sub-500ms reactive query execution.</p>
+
+      <div class="kpi-row">
+        <div class="kpi-tile"><div class="kpi-num">50,000+</div><div class="kpi-lbl">Simulated Transactions</div></div>
+        <div class="kpi-tile"><div class="kpi-num">−85%</div><div class="kpi-lbl">Query Latency Reduction</div></div>
+        <div class="kpi-tile"><div class="kpi-num">&lt;500ms</div><div class="kpi-lbl">Reactive Response Time</div></div>
+        <div class="kpi-tile"><div class="kpi-num">4</div><div class="kpi-lbl">Interactive Filter Dimensions</div></div>
+      </div>
+
+      <div class="workspace-tabs">
+        <button class="w-tab" data-tab="bd-insights">Business &amp; Performance Insights</button>
+        <button class="w-tab" data-tab="bd-arch">4-Layer Spark + Shiny Architecture</button>
+      </div>
+
+      <div class="w-panel" id="bd-insights">
+        <div class="chart-box" data-chart="bd"></div>
+      </div>
+
+      <div class="w-panel" id="bd-arch">
+        <div class="chart-box prose-panel">
+          <p>
+            <strong>4-Layer Architecture:</strong> (1) <em>Data Source Layer</em> simulating 50,000+ transactions across 25+ demographic &amp; behavioral features; (2) <em>Apache Spark Layer</em> executing 1% systematic sampling (every 100th row) via <code>sparklyr</code> &amp; <code>dbplyr</code>; (3) <em>Shiny Server</em> reactive query engine; and (4) <em>Presentation UI</em> with color-coded KPI cards, ggplot2 charts, LOESS trend lines, and 8 statistical distribution metrics.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="tech-list">
+          <button class="tech-chip">Apache Spark</button>
+          <button class="tech-chip">R Shiny</button>
+          <button class="tech-chip">sparklyr</button>
+          <button class="tech-chip">ggplot2</button>
+          <button class="tech-chip">tidyverse</button>
+        </div>
+        <a href="https://docs.google.com/document/d/1im1PA3LTJKG3b6fTDYD4pNQlYSPuQ05qb_7xPOqIEwY/preview" target="_blank" rel="noopener noreferrer" class="doc-cta-btn">
+          Open Full Spark &amp; Shiny Case Study <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         2. FESTMAN STUDIO POWER BI ANALYSIS
+    ========================================================= -->
+    <article class="project-card" id="festman" data-category="bi" data-theme="bi" data-keywords="power bi dax festman studio audio dm30rgb maono focusrite vocaster profitability">
+      <div class="card-top">
+        <span class="domain-badge">Power BI • Time Intelligence</span>
+        <span class="meta-tag">3-Page Interactive Report • 2013–2014</span>
+      </div>
+      <h2 class="card-title">FestMan Studio: Audio Equipment Sales &amp; Profitability Analytics</h2>
+      <p class="card-desc">Interactive 3-page Power BI executive dashboard tracking creator audio hardware sales, quarterly order velocity, discount band margins, and brand profitability across 5 global markets.</p>
+
+      <div class="kpi-row">
+        <div class="kpi-tile"><div class="kpi-num">$393.0M</div><div class="kpi-lbl">Total Sales</div></div>
+        <div class="kpi-tile"><div class="kpi-num">1.66M</div><div class="kpi-lbl">Total Orders</div></div>
+        <div class="kpi-tile"><div class="kpi-num">11.1%</div><div class="kpi-lbl">Overall Profit Margin</div></div>
+        <div class="kpi-tile"><div class="kpi-num">+110.4%</div><div class="kpi-lbl">DM30RGB Profit YoY</div></div>
+      </div>
+
+      <div class="workspace-tabs">
+        <button class="w-tab" data-tab="fm-chart">Segment &amp; Discount Explorer</button>
+        <button class="w-tab" data-tab="fm-insights">Brand Profitability Findings</button>
+      </div>
+
+      <div class="w-panel" id="fm-chart">
+        <div class="chart-box" data-chart="fm"></div>
+      </div>
+
+      <div class="w-panel" id="fm-insights">
+        <div class="chart-box prose-panel">
+          <p>
+            <strong>Volume vs. Margin Discovery:</strong> While <em>Vocaster Two</em> led order volume (&gt;30% share), <strong>Maono PD400X</strong> generated over <strong>35% of total profits</strong> (31.0%–31.2% margin) due to lower production costs, while Focusrite contributed 69% (2013) and 68% (2014) of total revenue. The flagship <strong>DM30RGB</strong> microphone delivered <strong>$43.7M profit</strong> with <strong>110.4% YoY growth</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="tech-list">
+          <button class="tech-chip">Power BI</button>
+          <button class="tech-chip">DAX Time Intelligence</button>
+          <button class="tech-chip">Dynamic Tooltips</button>
+          <button class="tech-chip">Custom Navigation</button>
+        </div>
+        <a href="https://docs.google.com/document/d/1cCtR0Jynfp--1kkcgwhJ2mjT55-5TKxybR_q-BjvLL4/preview" target="_blank" rel="noopener noreferrer" class="doc-cta-btn">
+          Open Full Report &amp; Visuals <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         3. KAY'S TECH STORES ONLINE SHOPPING DASHBOARD
+    ========================================================= -->
+    <article class="project-card" id="kays-tech" data-category="bi" data-theme="retail" data-keywords="excel pivot tables power query online shopping kays tech stores ecommerce revenue returns">
+      <div class="card-top">
+        <span class="domain-badge">E-Commerce BI • 2015–2022</span>
+        <span class="meta-tag">8-Year Sales &amp; Return Diagnostics</span>
+      </div>
+      <h2 class="card-title">Kay's Tech Stores: Online Shopping Sales &amp; Return Intelligence</h2>
+      <p class="card-desc">Executive sales performance dashboard analyzing 8 years of online retail transactions, category revenue leaders, demographic spending power, shipping channels, and product return root causes.</p>
+
+      <div class="kpi-row">
+        <div class="kpi-tile"><div class="kpi-num">$105.9M</div><div class="kpi-lbl">Total Revenue</div></div>
+        <div class="kpi-tile"><div class="kpi-num">603K</div><div class="kpi-lbl">Total Orders</div></div>
+        <div class="kpi-tile"><div class="kpi-num">113K</div><div class="kpi-lbl">Customer Base</div></div>
+        <div class="kpi-tile"><div class="kpi-num">$1.3M</div><div class="kpi-lbl">Shipping Fees</div></div>
+        <div class="kpi-tile"><div class="kpi-num">10 Days</div><div class="kpi-lbl">Avg Delivery Time</div></div>
+      </div>
+
+      <div class="workspace-tabs">
+        <button class="w-tab" data-tab="ks-chart">Revenue, Returns &amp; Customers</button>
+        <button class="w-tab" data-tab="ks-rec">Customer Demographics &amp; Strategy</button>
+      </div>
+
+      <div class="w-panel" id="ks-chart">
+        <div class="chart-box" data-chart="ks"></div>
+      </div>
+
+      <div class="w-panel" id="ks-rec">
+        <div class="chart-box prose-panel">
+          <p>
+            <strong>Key Findings:</strong> Balanced gender split (<strong>52% Male, 48% Female</strong>) with the <strong>57–66 age bracket</strong> (predominantly male) driving the highest expenditure. Recommended tightening pre-shipment QA (defective items at 20.46% and missing parts at 20.28% cause over 40% of returns), trimming the 10-day delivery lead time, and launching June off-season campaigns.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="tech-list">
+          <button class="tech-chip">Excel</button>
+          <button class="tech-chip">Power Query</button>
+          <button class="tech-chip">Pivot Charts</button>
+          <button class="tech-chip">Return Root-Cause Analysis</button>
+        </div>
+        <a href="https://docs.google.com/document/d/1e_Qa4RKDSd4RfLTIqF-sKuE1lg18KIjI-smeb6dcfNU/preview" target="_blank" rel="noopener noreferrer" class="doc-cta-btn">
+          Open Full Dashboard &amp; Report <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         4. AUTOMATED DATA CLEANING PROJECT (MYSQL)
+    ========================================================= -->
+    <article class="project-card" id="automated-cleaning" data-category="sql" data-theme="sql" data-keywords="mysql stored procedure event scheduler automated data cleaning window functions row_number household income">
+      <div class="card-top">
+        <span class="domain-badge">Data Engineering • MySQL Automation</span>
+        <span class="meta-tag">Stored Procedures &amp; Event Scheduler</span>
+      </div>
+      <h2 class="card-title">Automated Data Cleaning Pipeline: U.S. Household Income</h2>
+      <p class="card-desc">Zero-touch SQL data hygiene pipeline built in MySQL Workbench using stored procedures, window functions, string standardization, and a recurring 2-minute event scheduler.</p>
+
+      <div class="kpi-row">
+        <div class="kpi-tile"><div class="kpi-num">32,292</div><div class="kpi-lbl">Rows Cleaned Automatically</div></div>
+        <div class="kpi-tile"><div class="kpi-num">2 Min</div><div class="kpi-lbl">Event Scheduler Cycle</div></div>
+        <div class="kpi-tile"><div class="kpi-num">0.407s</div><div class="kpi-lbl">Execution Latency</div></div>
+      </div>
+
+      <div class="workspace-tabs">
+        <button class="w-tab" data-tab="ac-sim">Pipeline Step-Through</button>
+        <button class="w-tab" data-tab="ac-live">Live Scheduler Simulation</button>
+      </div>
+
+      <div class="w-panel" id="ac-sim">
+        <div class="chart-box" data-stepper="ac"></div>
+      </div>
+
+      <div class="w-panel" id="ac-live">
+        <div class="chart-box" data-sim="ac"></div>
+      </div>
+
+      <div class="card-footer">
+        <div class="tech-list">
+          <button class="tech-chip">MySQL</button>
+          <button class="tech-chip">Stored Procedures</button>
+          <button class="tech-chip">Event Scheduler</button>
+          <button class="tech-chip">ROW_NUMBER()</button>
+        </div>
+        <a href="https://docs.google.com/document/d/1gHJMdQjYrWnExJ3JqCJz9C9govT88Z3fKuPr4q1Il4o/preview" target="_blank" rel="noopener noreferrer" class="doc-cta-btn">
+          Open Full SQL Automation Doc <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         5. WORLD LIFE EXPECTANCY SQL DATA CLEANING
+    ========================================================= -->
+    <article class="project-card" id="life-expectancy" data-category="sql" data-theme="sql" data-keywords="mysql world life expectancy self join data imputation deduplication interpolation">
+      <div class="card-top">
+        <span class="domain-badge">SQL Data Wrangling • Imputation</span>
+        <span class="meta-tag">Multi-Table Self-Joins • 2007–2022</span>
+      </div>
+      <h2 class="card-title">World Life Expectancy: Relational Data Cleaning &amp; Imputation</h2>
+      <p class="card-desc">End-to-end SQL data preparation eliminating composite country-year duplicates, imputing blank development statuses, and interpolating missing life expectancy figures from adjacent years.</p>
+
+      <div class="kpi-row">
+        <div class="kpi-tile"><div class="kpi-num">3</div><div class="kpi-lbl">Exact Duplicates Purged</div></div>
+        <div class="kpi-tile"><div class="kpi-num">3-Way</div><div class="kpi-lbl">Temporal Self-Join</div></div>
+        <div class="kpi-tile"><div class="kpi-num">100%</div><div class="kpi-lbl">Null Values Resolved</div></div>
+      </div>
+
+      <div class="workspace-tabs">
+        <button class="w-tab" data-tab="wl-sim">Self-Join Explorer</button>
+        <button class="w-tab" data-tab="wl-chart">Imputation Before / After</button>
+      </div>
+
+      <div class="w-panel" id="wl-sim">
+        <div class="chart-box" data-stepper="wl"></div>
+      </div>
+
+      <div class="w-panel" id="wl-chart">
+        <div class="chart-box" data-chart="wl"></div>
+      </div>
+
+      <div class="card-footer">
+        <div class="tech-list">
+          <button class="tech-chip">MySQL</button>
+          <button class="tech-chip">Self-Joins</button>
+          <button class="tech-chip">Window Functions</button>
+          <button class="tech-chip">Data Imputation</button>
+        </div>
+        <a href="https://docs.google.com/document/d/1W4zWYhjPrj6xePLoC_pVr_agWR-VEAeWcG7tCTW2Y6c/preview" target="_blank" rel="noopener noreferrer" class="doc-cta-btn">
+          Open Full SQL Case Study <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         6. STUDENT EXAM PERFORMANCE ANALYSIS (PYTHON)
+    ========================================================= -->
+    <article class="project-card" id="student-exam" data-category="python" data-theme="python" data-keywords="python pandas numpy matplotlib jupyter eda correlation pearson student exam">
+      <div class="card-top">
+        <span class="domain-badge">Python Data Science • EDA</span>
+        <span class="meta-tag">JupyterLab • Statistical Correlation</span>
+      </div>
+      <h2 class="card-title">Student Exam Performance Analysis (Python EDA)</h2>
+      <p class="card-desc">Exploratory data analysis and statistical correlation study across 200 student records evaluating the impact of study hours, prior grades, attendance, and sleep duration on exam scores.</p>
+
+      <div class="kpi-row">
+        <div class="kpi-tile"><div class="kpi-num">r = 0.777</div><div class="kpi-lbl">Hours Studied Correlation</div></div>
+        <div class="kpi-tile"><div class="kpi-num">r = 0.431</div><div class="kpi-lbl">Previous Scores Correlation</div></div>
+        <div class="kpi-tile"><div class="kpi-num">200</div><div class="kpi-lbl">Complete Records</div></div>
+        <div class="kpi-tile"><div class="kpi-num">33.96</div><div class="kpi-lbl">Mean Exam Score</div></div>
+      </div>
+
+      <div class="workspace-tabs">
+        <button class="w-tab" data-tab="py-viz">Matplotlib Visualizations</button>
+      </div>
+
+      <div class="w-panel" id="py-viz">
+        <div class="chart-box" data-chart="py"></div>
+      </div>
+
+      <div class="card-footer">
+        <div class="tech-list">
+          <button class="tech-chip">Python 3</button>
+          <button class="tech-chip">pandas</button>
+          <button class="tech-chip">NumPy</button>
+          <button class="tech-chip">Matplotlib</button>
+          <button class="tech-chip">JupyterLab</button>
+        </div>
+        <a href="https://docs.google.com/document/d/1zTqgYMYbd4TrVufHA0kN6b_4ZhNU9t45QrXYnyS7uKo/preview" target="_blank" rel="noopener noreferrer" class="doc-cta-btn">
+          Open Full Python EDA Notebook Doc <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         7. GREENFIELD ACADEMY SCHOOL DBMS (SQL SERVER)
+    ========================================================= -->
+    <article class="project-card" id="greenfield" data-category="sql" data-theme="db" data-keywords="sql server ssms t-sql erd 3nf normalization school database greenfield academy ib pyp string_agg">
+      <div class="card-top">
+        <span class="domain-badge">Database Architecture • 3NF ERD</span>
+        <span class="meta-tag">Microsoft SQL Server • Greenfield Academy (Ghana)</span>
+      </div>
+      <h2 class="card-title">Greenfield Academy: IB PYP School Database Management System</h2>
+      <p class="card-desc">Third Normal Form (3NF) relational database engineered in SQL Server to manage IB Primary Years Programme enrollments, transdisciplinary themes, teacher specializations, and attendance analytics.</p>
+
+      <div class="kpi-row">
+        <div class="kpi-tile"><div class="kpi-num">8 Tables</div><div class="kpi-lbl">3NF Normalized Schema</div></div>
+        <div class="kpi-tile"><div class="kpi-num">6 Themes</div><div class="kpi-lbl">IB PYP Curriculum Alignment</div></div>
+        <div class="kpi-tile"><div class="kpi-num">6 Reports</div><div class="kpi-lbl">SSMS Analytical Queries</div></div>
+      </div>
+
+      <div class="workspace-tabs">
+        <button class="w-tab" data-tab="db-erd">Interactive ER Diagram</button>
+        <button class="w-tab" data-tab="db-queries">SSMS Analytical Reports</button>
+      </div>
+
+      <div class="w-panel" id="db-erd">
+        <div class="chart-box" data-schema="greenfield"></div>
+      </div>
+
+      <div class="w-panel" id="db-queries">
+        <div class="chart-box prose-panel">
+          <p>
+            <strong>Validated SSMS Queries:</strong> (1) Student Enrollment by IB PYP Year Level, (2) Transdisciplinary Theme Coverage, (3) Teacher Workload &amp; Specialization via <code>STRING_AGG</code>, (4) Student Attendance Percentage, (5) School Summary KPIs, and (6) Subject Popularity Analysis.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="tech-list">
+          <button class="tech-chip">SQL Server (SSMS)</button>
+          <button class="tech-chip">T-SQL</button>
+          <button class="tech-chip">3NF Normalization</button>
+          <button class="tech-chip">Logical &amp; Relational ERDs</button>
+        </div>
+        <a href="https://docs.google.com/document/d/1wBZsI6KOJ-Pw1BrKm0chpBTh2dLsIvdx0cMiEShiHDs/preview" target="_blank" rel="noopener noreferrer" class="doc-cta-btn">
+          Open Full Documentation &amp; ERDs <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <p>No projects match your search.</p>
+      <button type="button" id="resetFilters">Show all projects</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Evans Parbie</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     PALETTE — validated for colour-blind separation and
+     contrast on the dark chart surface. Fixed order, never cycled.
+  ========================================================= */
+  const CAT = ['#2a9fd8', '#e35aa3', '#b89600', '#12a383', '#9b5de5'];
+  const OTHER = '#5b6478'; // neutral for "other / remainder"
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* =========================================================
+     PROJECT DATA — edit numbers here; every chart is rendered
+     from these objects. Bar lengths are computed from values.
+  ========================================================= */
+  const CHARTS = {
+    bd: {
+      findings: {
+        button: 'Key Findings',
+        title: 'Key Analytical Discoveries (50K E-Commerce Dataset)',
+        type: 'stats',
+        items: [
+          ['65%', 'of total revenue came from Electronics & Furniture — just 29% of orders'],
+          ['+32%', 'higher average spend from tertiary-educated vs. no formal education customers'],
+          ['+15%', 'faster delivery on weekend orders']
+        ]
+      },
+      mix: {
+        button: 'Orders vs Revenue',
+        title: 'Electronics & Furniture — share of orders vs. share of revenue',
+        type: 'stack',
+        unit: '%',
+        series: ['Electronics & Furniture', 'All other categories'],
+        colors: [CAT[0], OTHER],
+        rows: [['Share of orders', [29, 71]], ['Share of revenue', [65, 35]]],
+        note: 'Fewer than a third of orders generate nearly two-thirds of revenue.'
+      },
+      latency: {
+        button: 'Query Optimization',
+        title: 'Spark Query Latency: Full Scan vs. 1% Systematic Sample',
+        bars: [
+          ['Unoptimized full-dataset query (50,000 rows)', '3,500 – 5,000 ms', 3500],
+          ['Spark 1% systematic sample (every 100th row via sparklyr)', '< 500 ms (−85%)', 500]
+        ],
+        note: 'Bar length uses the lower bound of the full-scan range.'
+      }
+    },
+
+    fm: {
+      segments: {
+        button: 'Customer Segments',
+        title: 'Orders — Top 3 Customer Segments',
+        bars: [
+          ['Government', '701,218 (58%)', 701218],
+          ['Education', '254,886 (21%)', 254886],
+          ['Enterprise', '245,388 (21%)', 245388]
+        ],
+        note: 'Percentages are each segment’s share of the top three segments combined.'
+      },
+      discounts: {
+        button: 'Discount Bands',
+        title: 'Revenue by Discount Band',
+        type: 'donut',
+        center: { value: '$393M', label: 'Total sales' },
+        // [label, value, legend text, centre text]
+        items: [
+          ['Medium discount', 137, '$137M · 34.8%', '$137M'],
+          ['High discount', 136, '$136M · 34.7%', '$136M'],
+          ['Low discount', 94, '$94M · 24.0%', '$94M'],
+          ['No discount', 26, '$26M · 6.5%', '$26M']
+        ],
+        note: 'Over 93% of revenue was sold at some level of discount.'
+      },
+      countries: {
+        button: 'Top Countries',
+        title: 'Top 5 Markets by Order Volume',
+        bars: [
+          ['Canada', '346,104', 346104],
+          ['United States', '344,121', 344121],
+          ['France', '343,815', 343815],
+          ['Germany', '313,011', 313011],
+          ['Mexico', '311,024', 311024]
+        ]
+      },
+      brand: {
+        button: 'Brand Share',
+        title: 'Focusrite share of total revenue',
+        type: 'stack',
+        unit: '%',
+        series: ['Focusrite', 'Other brands'],
+        colors: [CAT[0], OTHER],
+        rows: [['2013', [69, 31]], ['2014', [68, 32]]]
+      },
+      dm30: {
+        button: 'DM30RGB Growth',
+        title: 'DM30RGB microphone profit by year',
+        type: 'columns',
+        // [label, value, display, derived?]
+        cols: [['2013', 20.8, '$20.8M*', true], ['2014', 43.7, '$43.7M']],
+        note: '*2013 is derived from the 2014 profit ($43.7M) and the +110.4% YoY growth.'
+      }
+    },
+
+    ks: {
+      categories: {
+        button: 'Revenue Categories',
+        title: 'Revenue by Product Category',
+        type: 'donut',
+        center: { value: '$105.9M', label: 'Total revenue' },
+        items: [
+          ['Phones & Tablets', 38582, '$38.6M · 36.2%', '$38.6M'],
+          ['Electronics', 37076, '$37.1M · 35.0%', '$37.1M'],
+          ['Fashion & Health/Beauty', 23558, '$23.6M · 22.2%', '$23.6M'],
+          ['Other categories', 6730, '$6.7M (remainder)', '$6.7M', 'other']
+        ],
+        note: 'Within Electronics, Digital Cameras were the #1 product at $25.9M.'
+      },
+      returns: {
+        button: 'Return Reasons',
+        title: 'Share of Customer Returns by Reason',
+        scaleMax: 25,
+        bars: [
+          ['Quality — defective item', '20.46%', 20.46],
+          ['Delivery — missing item / part', '20.28%', 20.28],
+          ['Product not as expected', '19.80%', 19.80],
+          ['Delivery — wrong item sent', '19.79%', 19.79],
+          ['Other reasons (remainder)', '19.67%', 19.67]
+        ],
+        note: 'Scale 0–25%. Reasons are nearly evenly split — no single fix removes most returns.'
+      },
+      delivery: {
+        button: 'Delivery Channels',
+        title: 'Orders by Delivery Channel',
+        type: 'donut',
+        center: { value: '603K', label: 'Orders' },
+        items: [
+          ['Standard delivery', 39.5, '39.5%', '39.5%'],
+          ['Shipped from abroad', 35.4, '35.4%', '35.4%'],
+          ['Express delivery', 25.1, '25.1%', '25.1%']
+        ]
+      },
+      gender: {
+        button: 'Customer Gender',
+        title: 'Customers by Gender',
+        type: 'donut',
+        center: { value: '113K', label: 'Customers' },
+        items: [
+          ['Male', 52, '52%', '52%'],
+          ['Female', 48, '48%', '48%']
+        ],
+        note: 'The 57–66 age bracket (predominantly male) drove the highest spend.'
+      }
+    },
+
+    wl: {
+      after: {
+        button: 'After Imputation',
+        title: 'Life expectancy 2017–2019 — 2018 gap filled by adjacent-year average',
+        type: 'lines',
+        // [year, value, imputed?]
+        panels: [
+          { name: 'Afghanistan', pts: [[2017, 58.8], [2018, 59.2, true], [2019, 59.5]] },
+          { name: 'Albania', pts: [[2017, 76.2], [2018, 76.6, true], [2019, 76.9]] }
+        ],
+        note: 'Each country has its own scale. Imputed value = ROUND((previous year + next year) / 2, 1).'
+      },
+      before: {
+        button: 'Before Imputation',
+        title: 'Life expectancy 2017–2019 — 2018 value blank in the raw data',
+        type: 'lines',
+        missing: true,
+        panels: [
+          { name: 'Afghanistan', pts: [[2017, 58.8], [2018, 59.2, true], [2019, 59.5]] },
+          { name: 'Albania', pts: [[2017, 76.2], [2018, 76.6, true], [2019, 76.9]] }
+        ],
+        note: 'Blank values break trend lines and averages — this is what the self-join fixes.'
+      }
+    },
+
+    py: {
+      corr: {
+        button: 'Correlation (r)',
+        title: 'Correlation with Exam Score (Pearson r)',
+        scaleMax: 1,
+        bars: [
+          ['Hours studied — strongest predictor', 'r = 0.777', 0.777],
+          ['Previous scores — moderate', 'r = 0.431', 0.431],
+          ['Attendance % — modest', 'r = 0.226', 0.226],
+          ['Sleep hours — minimal linear effect', 'r = 0.186', 0.186]
+        ],
+        note: 'Scale 0 – 1.'
+      },
+      r2: {
+        button: 'Variance Explained (r²)',
+        title: 'Share of exam-score variance explained by each factor alone (r²)',
+        scaleMax: 100,
+        bars: [
+          ['Hours studied', '60.4%', 60.4],
+          ['Previous scores', '18.6%', 18.6],
+          ['Attendance %', '5.1%', 5.1],
+          ['Sleep hours', '3.5%', 3.5]
+        ],
+        note: 'r² = r × r. Scale 0–100%. Factors overlap, so these shares don’t add up.'
+      },
+      hist: {
+        button: 'Hours Studied Histogram',
+        title: 'Distribution of Hours Studied (10 bins, N = 200)',
+        type: 'hist',
+        // [bin label, relative height, optional count label]
+        // TODO: replace heights with the real bin counts from the notebook.
+        bins: [
+          ['1–2h', 75], ['2–3h', 58], ['3–4h', 106, '33'], ['4–5h', 52], ['5–6h', 68],
+          ['6–7h', 78], ['7–8h', 72], ['8–9h', 52], ['9–11h', 75], ['11–12h', 72]
+        ]
+      }
+    }
+  };
+
+  const STEPPERS = {
+    ac: [
+      {
+        label: 'Step 1: Replica & Timestamp',
+        code: `CREATE PROCEDURE IF NOT EXISTS Copy_of_Data()
+BEGIN
+  CREATE TABLE IF NOT EXISTS \`ushouseholdincome_Cleaned\` (..., \`Timestamp\` TIMESTAMP);
+  INSERT INTO \`ushouseholdincome_Cleaned\`
+  SELECT *, CURRENT_TIMESTAMP FROM \`ushouseholdincome\`;
+  -- Steps 2 and 3 run inside this procedure
+END;`,
+        res: 'Output: 32,292 row(s) copied with ingestion Timestamp in 0.407 sec.'
+      },
+      {
+        label: 'Step 2: ROW_NUMBER() Deduplication',
+        code: `DELETE FROM ushouseholdincome_Cleaned
+WHERE row_id IN (
+  SELECT row_id FROM (
+    SELECT row_id,
+           ROW_NUMBER() OVER (PARTITION BY id, \`Timestamp\` ORDER BY id) AS row_num
+    FROM ushouseholdincome_Cleaned
+  ) duplicates
+  WHERE row_num > 1
+);`,
+        res: 'Output: Partitioned by (id, Timestamp) — all duplicate ingestion records purged.'
+      },
+      {
+        label: 'Step 3: Standardization',
+        code: `UPDATE ushouseholdincome_Cleaned SET State_Name = 'Georgia' WHERE State_Name = 'georia';
+UPDATE ushouseholdincome_Cleaned SET County = UPPER(County), City = UPPER(City), Place = UPPER(Place);
+UPDATE ushouseholdincome_Cleaned SET Type = 'CDP' WHERE Type = 'CPD';`,
+        res: "Output: Fixed spelling anomalies ('georia' → 'Georgia'), standardized casing, and unified Type codes."
+      },
+      {
+        label: 'Step 4: 2-Min Event Trigger',
+        code: `CREATE EVENT run_data_cleaning
+ON SCHEDULE EVERY 2 MINUTE
+DO CALL Copy_of_Data();`,
+        res: 'Output: Scheduled event active — re-runs the full pipeline (steps 1–3) every 120 seconds.'
+      }
+    ],
+    wl: [
+      {
+        label: '1. Composite Deduplication',
+        code: `DELETE FROM world_life_expectancy
+WHERE Row_ID IN (
+  SELECT Row_ID FROM (
+    SELECT Row_ID,
+           ROW_NUMBER() OVER (PARTITION BY CONCAT(Country, Year) ORDER BY Country) AS Row_Num
+    FROM world_life_expectancy
+  ) AS Row_table
+  WHERE Row_Num > 1
+);`,
+        res: 'Removed duplicate entries: Ireland2022 (Row 1252), Senegal2009 (Row 2265), Zimbabwe2019 (Row 2929).'
+      },
+      {
+        label: '2. Status Self-Join',
+        code: `UPDATE world_life_expectancy t1
+JOIN world_life_expectancy t2 ON t1.Country = t2.Country
+SET t1.Status = 'Developing'
+WHERE t1.Status = '' AND t2.Status = 'Developing';
+
+UPDATE world_life_expectancy t1
+JOIN world_life_expectancy t2 ON t1.Country = t2.Country
+SET t1.Status = 'Developed'
+WHERE t1.Status = '' AND t2.Status = 'Developed';`,
+        res: "Populated blank 'Developing' and 'Developed' country classifications via self-join."
+      },
+      {
+        label: '3. Adjacent-Year Interpolation',
+        code: `UPDATE world_life_expectancy t1
+JOIN world_life_expectancy t2 ON t1.Country = t2.Country AND t1.Year = t2.Year - 1
+JOIN world_life_expectancy t3 ON t1.Country = t3.Country AND t1.Year = t3.Year + 1
+SET t1.\`Life expectancy\` = ROUND((t2.\`Life expectancy\` + t3.\`Life expectancy\`) / 2, 1)
+WHERE t1.\`Life expectancy\` = '';`,
+        res: 'Imputed 2018 missing values: Afghanistan = 59.2 yrs (avg of 58.8 & 59.5), Albania = 76.6 yrs (avg of 76.2 & 76.9).'
+      }
+    ]
+  };
+
+  const SCHEMAS = {
+    greenfield: {
+      Students: {
+        sub: 'PK: StudentID',
+        cols: [['StudentID', 'pk'], 'FirstName', 'LastName', 'Gender', 'DateOfBirth', ['GradeID → Grades', 'fk'], 'EnrollmentDate'],
+        note: 'Tracks student progression across IB PYP Years 1–6.'
+      },
+      Grades: {
+        sub: 'PK: GradeID',
+        cols: [['GradeID', 'pk'], 'GradeLevel (UNIQUE)', 'GradeName (Year 1–6)', 'Description']
+      },
+      Subjects: {
+        sub: 'PK: SubjectID',
+        cols: [['SubjectID', 'pk'], 'SubjectName', 'TransdisciplinaryTheme'],
+        note: 'Themes include Who We Are, How the World Works, How We Express Ourselves, etc.'
+      },
+      Teachers: {
+        sub: 'PK: TeacherID',
+        cols: [['TeacherID', 'pk'], 'FirstName', 'LastName', 'Email', 'HireDate', 'Specialization']
+      },
+      Classes: {
+        sub: 'PK: ClassID',
+        cols: [['ClassID', 'pk'], ['SubjectID → Subjects', 'fk'], ['TeacherID → Teachers', 'fk'], ['GradeID → Grades', 'fk'], 'RoomNumber', 'AcademicYear']
+      },
+      Enrollments: {
+        sub: 'Junction Table',
+        cols: [['StudentID → Students', 'fk'], ['ClassID → Classes', 'fk'], 'EnrollmentDate'],
+        note: 'Resolves the many-to-many relationship between Students and Classes.'
+      },
+      Attendance: {
+        sub: 'PK: AttendanceID',
+        cols: [['AttendanceID', 'pk'], ['StudentID → Students', 'fk'], ['ClassID → Classes', 'fk'], 'AttendanceDate', 'Status (Present, Absent, Late)']
+      },
+      Assessments: {
+        sub: 'PK: AssessmentID',
+        cols: [['AssessmentID', 'pk'], ['StudentID → Students', 'fk'], ['ClassID → Classes', 'fk'], 'Score', 'MaxScore', 'AssessmentDate']
+      }
+    }
+  };
+
+  // Positions of each table in the ER diagram (SVG units)
+  const ERD_LAYOUT = {
+    Students: [20, 133], Grades: [280, 8], Enrollments: [280, 90], Attendance: [280, 172],
+    Assessments: [280, 254], Classes: [530, 133], Subjects: [745, 48], Teachers: [745, 218]
+  };
+
+  // Portfolio overview: categories + skills used per project (card order)
+  const CATS = [['bi', 'BI & Dashboards'], ['spark', 'Big Data & Spark'], ['sql', 'SQL & Databases'], ['python', 'Python Data Science']];
+  const SKILLS = [
+    ['SQL', 'SQL'], ['Python', 'Python'], ['R', 'R'], ['Spark', 'Spark'], ['Power BI / DAX', 'Power BI'],
+    ['Excel', 'Excel'], ['Data cleaning', 'Cleaning'], ['Data modelling', 'Modelling'], ['Dashboards', 'Dashboards'], ['Statistics', 'Stats']
+  ];
+  const PROJECTS = [
+    { short: 'Spark & Shiny Dashboard', cat: 'spark', skills: ['R', 'Spark', 'Dashboards', 'Statistics'] },
+    { short: 'FestMan Studio', cat: 'bi', skills: ['Power BI / DAX', 'Dashboards'] },
+    { short: "Kay's Tech Stores", cat: 'bi', skills: ['Excel', 'Dashboards', 'Data cleaning'] },
+    { short: 'Automated Cleaning', cat: 'sql', skills: ['SQL', 'Data cleaning'] },
+    { short: 'World Life Expectancy', cat: 'sql', skills: ['SQL', 'Data cleaning'] },
+    { short: 'Student Exam EDA', cat: 'python', skills: ['Python', 'Statistics'] },
+    { short: 'Greenfield Academy DB', cat: 'sql', skills: ['SQL', 'Data modelling'] }
+  ];
+
+  /* =========================================================
+     HELPERS
+  ========================================================= */
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const col = (v, i, item) => (item && item[4] === 'other') ? OTHER : ((v.colors && v.colors[i]) || CAT[i]);
+  const catColor = cat => CAT[CATS.findIndex(c => c[0] === cat)];
+
+  function el(tag, attrs = {}, html = '') {
+    const node = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    if (html) node.innerHTML = html;
+    return node;
+  }
+
+  // Lightweight SQL highlighter (keywords, strings, comments)
+  const SQL_KW = /\b(CREATE|PROCEDURE|IF|NOT|EXISTS|BEGIN|END|TABLE|INSERT|INTO|SELECT|FROM|WHERE|IN|DELETE|UPDATE|SET|JOIN|ON|AND|OVER|PARTITION|BY|ORDER|AS|EVENT|SCHEDULE|EVERY|MINUTE|DO|CALL|ROW_NUMBER|CONCAT|ROUND|UPPER|CURRENT_TIMESTAMP|TIMESTAMP)\b/g;
+  function highlightSql(code) {
+    return code.split('\n').map(line => {
+      const ci = line.indexOf('--');
+      const body = ci >= 0 ? line.slice(0, ci) : line;
+      const comment = ci >= 0 ? line.slice(ci) : '';
+      const parts = body.split(/('(?:[^']*)')/g).map((p, i) =>
+        i % 2 ? `<span class="str">${esc(p)}</span>` : esc(p).replace(SQL_KW, '<span class="kw">$1</span>')
+      ).join('');
+      return parts + (comment ? `<span class="cm">${esc(comment)}</span>` : '');
+    }).join('\n');
+  }
+
+  /* ---------- Shared tooltip (values lead, labels follow) ---------- */
+  const tip = el('div', { class: 'viz-tip', role: 'tooltip' });
+  document.body.appendChild(tip);
+
+  function showTip(e, node) {
+    const strong = document.createElement('strong');
+    strong.textContent = node.dataset.tipV;
+    const lbl = document.createElement('span');
+    if (node.dataset.tipC) {
+      const key = document.createElement('i');
+      key.className = 'key';
+      key.style.background = node.dataset.tipC;
+      lbl.appendChild(key);
+    }
+    lbl.appendChild(document.createTextNode(node.dataset.tipL || ''));
+    tip.replaceChildren(strong, lbl);
+    tip.classList.add('on');
+    moveTip(e, node);
+  }
+  function moveTip(e, node) {
+    let x, y;
+    if (e && e.type && e.type.startsWith('pointer')) { x = e.clientX; y = e.clientY; }
+    else { const r = (node || e.target).getBoundingClientRect(); x = r.left + r.width / 2; y = r.top; }
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x + 14)) + 'px';
+    tip.style.top = (y - h - 12 < 8 ? y + 18 : y - h - 12) + 'px';
+  }
+  const hideTip = () => tip.classList.remove('on');
+
+  function bindTips(root) {
+    $$('[data-tip-v]', root).forEach(n => {
+      n.addEventListener('pointerenter', e => showTip(e, n));
+      n.addEventListener('pointermove', e => moveTip(e, n));
+      n.addEventListener('pointerleave', hideTip);
+      n.addEventListener('focus', e => showTip(e, n));
+      n.addEventListener('blur', hideTip);
+    });
+  }
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  /* ---------- Bar / segment grow animation on first view ---------- */
+  const seen = new WeakSet();
+  function animateBars(root) {
+    const fills = $$('.bar-fill, .seg', root);
+    const target = f => f.classList.contains('seg') ? `calc(${f.dataset.w}% - 2px)` : f.dataset.w + '%';
+    if (reduceMotion) { fills.forEach(f => { f.style.width = target(f); }); return; }
+    fills.forEach(f => { f.style.width = '0%'; });
+    requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(f => { f.style.width = target(f); })));
+  }
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { seen.add(e.target); animateBars(e.target); io.unobserve(e.target); }
+      }), { threshold: 0.25 })
+    : null;
+  const refreshBars = box => { if (!io || seen.has(box)) animateBars(box); };
+
+  /* =========================================================
+     CHART RENDERERS
+  ========================================================= */
+  function barsHTML(v) {
+    const max = v.scaleMax ?? Math.max(...v.bars.map(b => b[2]));
+    return v.bars.map(([label, display, value]) => {
+      const w = Math.max(1.5, (value / max) * 100).toFixed(1);
+      return `<div class="bar-row">
+        <div class="bar-meta"><span>${esc(label)}</span><span>${esc(display)}</span></div>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill" data-w="${w}"></div></div>
+      </div>`;
+    }).join('');
+  }
+
+  function statsHTML(v) {
+    return `<div class="insight-grid">${v.items.map(([num, txt]) =>
+      `<div class="insight"><div class="insight-num">${esc(num)}</div><div class="insight-txt">${esc(txt)}</div></div>`
+    ).join('')}</div>`;
+  }
+
+  function legendRow(entries) {
+    return `<div class="legend-row">${entries.map(([label, color, kind]) =>
+      `<span><i class="${kind || 'swatch'}" style="${color ? `background:${color}` : ''}"></i>${esc(label)}</span>`).join('')}</div>`;
+  }
+
+  function stackHTML(v) {
+    return legendRow(v.series.map((s, i) => [s, col(v, i)])) + v.rows.map(([label, parts]) => `
+      <div class="stack-row">
+        <div class="bar-meta"><span>${esc(label)}</span></div>
+        <div class="stack-track">${parts.map((p, i) => `
+          <div class="seg" tabindex="0" style="background:${col(v, i)}" data-w="${p}"
+               data-tip-v="${p}${esc(v.unit)}" data-tip-l="${esc(label + ' · ' + v.series[i])}" data-tip-c="${col(v, i)}">
+            ${p >= 12 ? `<span>${p}${esc(v.unit)}</span>` : ''}
+          </div>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+
+  function donutHTML(v) {
+    const total = v.items.reduce((a, it) => a + it[1], 0);
+    const R = 70, SW = 24, C = 2 * Math.PI * R;
+    let off = 0;
+    const segs = v.items.map((it, i) => {
+      const len = (it[1] / total) * C;
+      const c = col(v, i, it);
+      const s = `<circle class="donut-seg" data-i="${i}" r="${R}" cx="100" cy="100" fill="none" stroke="${c}"
+        stroke-width="${SW}" stroke-dasharray="${Math.max(0.5, len - 2).toFixed(2)} ${C.toFixed(2)}"
+        stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 100 100)" tabindex="0"
+        data-tip-v="${esc(it[2])}" data-tip-l="${esc(it[0])}" data-tip-c="${c}"></circle>`;
+      off += len;
+      return s;
+    }).join('');
+    const legend = v.items.map((it, i) =>
+      `<li data-i="${i}"><i class="swatch" style="background:${col(v, i, it)}"></i><span>${esc(it[0])}</span><span class="val">${esc(it[2])}</span></li>`
+    ).join('');
+    return `<div class="donut-wrap">
+      <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="${esc(v.title)}">
+        ${segs}
+        <text class="donut-num" x="100" y="104" text-anchor="middle">${esc(v.center.value)}</text>
+        <text class="donut-lbl" x="100" y="126" text-anchor="middle">${esc(v.center.label)}</text>
+      </svg>
+      <ul class="legend">${legend}</ul>
+    </div>`;
+  }
+
+  function wireDonut(root, v, onPick) {
+    const segs = $$('.donut-seg', root), lis = $$('.legend li', root);
+    const num = $('.donut-num', root), lbl = $('.donut-lbl', root);
+    const set = i => {
+      segs.forEach((s, j) => { s.classList.toggle('dim', i != null && j !== i); s.classList.toggle('hl', j === i); });
+      lis.forEach((l, j) => l.classList.toggle('hl', j === i));
+      num.textContent = i == null ? v.center.value : v.items[i][3];
+      lbl.textContent = i == null ? v.center.label : v.items[i][0];
+    };
+    [...segs, ...lis].forEach(n => {
+      const i = Number(n.dataset.i);
+      n.addEventListener('pointerenter', () => set(i));
+      n.addEventListener('pointerleave', () => set(null));
+      n.addEventListener('focus', () => set(i));
+      n.addEventListener('blur', () => set(null));
+      if (onPick) {
+        n.classList.add('pickable');
+        n.addEventListener('click', () => onPick(i));
+        n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(i); } });
+      }
+    });
+    if (onPick) lis.forEach(l => { l.tabIndex = 0; l.setAttribute('role', 'button'); });
+  }
+
+  function columnsHTML(v) {
+    const W = 360, B = 150, T = 30;
+    const max = Math.max(...v.cols.map(c => c[1]));
+    const slot = (W - 40) / v.cols.length, bw = Math.min(84, slot * 0.5);
+    const bars = v.cols.map(([label, value, display, derived]) => {
+      const i = v.cols.findIndex(c => c[0] === label);
+      const h = (value / max) * (B - T), x = 20 + i * slot + (slot - bw) / 2, y = B - h;
+      return `<g>
+        <rect class="col-bar${derived ? ' derived' : ''}" x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" tabindex="0"
+          data-tip-v="${esc(display)}" data-tip-l="${esc(label + (derived ? ' (derived)' : ''))}"></rect>
+        <text class="col-val" x="${x + bw / 2}" y="${y - 8}" text-anchor="middle">${esc(display)}</text>
+        <text class="tick" x="${x + bw / 2}" y="${B + 18}" text-anchor="middle">${esc(label)}</text>
+      </g>`;
+    }).join('');
+    return `<svg class="col-svg" viewBox="0 0 ${W} 180" role="img" aria-label="${esc(v.title)}">
+      <line x1="16" x2="${W - 16}" y1="${B}" y2="${B}" class="axis"/>${bars}</svg>`;
+  }
+
+  function linesHTML(v) {
+    const W = 420, H = 180, L = 34, Rt = 18, T = 26, B = 148;
+    const legend = [['Observed', CAT[0], 'key-line']];
+    legend.push(v.missing ? ['Blank in raw data', null, 'key-null'] : ['Imputed (avg of neighbours)', null, 'key-ring']);
+    return legendRow(legend) + `<div class="multiples">${v.panels.map(p => {
+      const ys = p.pts.map(q => q[1]), xs = p.pts.map(q => q[0]);
+      const lo = Math.floor(Math.min(...ys) - 0.3), hi = Math.ceil(Math.max(...ys) + 0.3);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs);
+      const X = x => L + ((x - x0) / (x1 - x0)) * (W - L - Rt);
+      const Y = y => B - ((y - lo) / (hi - lo)) * (B - T);
+      let grid = '';
+      for (let t = lo; t <= hi; t++) {
+        grid += `<line x1="${L}" x2="${W - Rt}" y1="${Y(t)}" y2="${Y(t)}" class="grid"/>
+                 <text x="${L - 6}" y="${Y(t) + 3}" class="tick" text-anchor="end">${t}</text>`;
+      }
+      const xl = p.pts.map(q => `<text x="${X(q[0])}" y="${B + 18}" class="tick" text-anchor="middle">${q[0]}</text>`).join('');
+      const path = v.missing ? '' :
+        `<path class="ln" stroke="${CAT[0]}" d="${p.pts.map((q, i) => `${i ? 'L' : 'M'}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(' ')}"/>`;
+      const marks = p.pts.map(([yr, val, imputed]) => {
+        const x = X(yr).toFixed(1), tl = esc(`${p.name} · ${yr}`);
+        if (imputed && v.missing) {
+          return `<line x1="${x}" x2="${x}" y1="${T}" y2="${B}" class="null-line"/>
+            <text x="${x}" y="${T - 7}" class="tick null-txt" text-anchor="middle">blank</text>
+            <circle cx="${x}" cy="${(T + B) / 2}" r="14" class="hit" tabindex="0" data-tip-v="'' (blank)" data-tip-l="${tl}"/>`;
+        }
+        const y = Y(val).toFixed(1);
+        if (imputed) {
+          return `<circle cx="${x}" cy="${y}" r="6" class="imp"/>
+            <text x="${x}" y="${(y - 13).toFixed(1)}" class="pt-lbl" text-anchor="middle">${val}</text>
+            <circle cx="${x}" cy="${y}" r="14" class="hit" tabindex="0" data-tip-v="${val} yrs (imputed)" data-tip-l="${tl}" data-tip-c="${CAT[2]}"/>`;
+        }
+        return `<circle cx="${x}" cy="${y}" r="5" class="pt" fill="${CAT[0]}"/>
+          <circle cx="${x}" cy="${y}" r="14" class="hit" tabindex="0" data-tip-v="${val} yrs" data-tip-l="${tl}" data-tip-c="${CAT[0]}"/>`;
+      }).join('');
+      return `<figure class="mini-panel"><figcaption>${esc(p.name)}</figcaption>
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.name)} life expectancy, ${xs.join(', ')}">${grid}${xl}${path}${marks}</svg></figure>`;
+    }).join('')}</div>`;
+  }
+
+  function histHTML(v) {
+    const W = 500, H = 160, left = 20, right = 20, base = 130, top = 22;
+    const slot = (W - left - right) / v.bins.length, bw = slot - 6;
+    const maxV = Math.max(...v.bins.map(b => b[1]));
+    const bars = v.bins.map(([label, val, count], i) => {
+      const h = (val / maxV) * (base - top), x = left + i * slot + 3, y = base - h, peak = val === maxV;
+      return `<g>
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3"
+          fill="${peak ? CAT[1] : CAT[0]}" tabindex="0" data-tip-v="${esc(count ? count + ' students' : label)}"
+          data-tip-l="${esc(count ? label + ' (most common)' : 'Hours studied')}"/>
+        ${count ? `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" class="col-val" text-anchor="middle">${esc(count)}</text>` : ''}
+        <text x="${(x + bw / 2).toFixed(1)}" y="${base + 14}" class="tick${peak ? ' strong' : ''}" text-anchor="middle">${esc(label)}</text>
+      </g>`;
+    }).join('');
+    return `<div class="py-svg-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(v.title)}">
+      <line x1="${left}" y1="${base}" x2="${W - right}" y2="${base}" class="axis"/>${bars}</svg></div>`;
+  }
+
+  function renderView(v) {
+    switch (v.type) {
+      case 'stats': return statsHTML(v);
+      case 'stack': return stackHTML(v);
+      case 'donut': return donutHTML(v);
+      case 'columns': return columnsHTML(v);
+      case 'lines': return linesHTML(v);
+      case 'hist': return histHTML(v);
+      default: return barsHTML(v);
+    }
+  }
+
+  /* ---------- Table view (every chart's data, without hovering) ---------- */
+  function tableData(v) {
+    switch (v.type) {
+      case 'stats': return [['Figure', 'Finding'], v.items];
+      case 'donut': return [['Segment', 'Value'], v.items.map(i => [i[0], i[2]])];
+      case 'stack': return [['', ...v.series], v.rows.map(([l, p]) => [l, ...p.map(x => x + v.unit)])];
+      case 'columns': return [['Year', 'Value'], v.cols.map(c => [c[0], c[2]])];
+      case 'lines': return [['Country', 'Year', 'Life expectancy'],
+        v.panels.flatMap(p => p.pts.map(q => [p.name, q[0], q[2] && v.missing ? '(blank)' : q[1] + (q[2] ? ' (imputed)' : '')]))];
+      case 'hist': return [['Bin', 'Relative height'], v.bins.map(b => [b[0], b[2] ? `${b[1]} (${b[2]} students)` : b[1]])];
+      default: return [['Item', 'Value'], v.bars.map(b => [b[0], b[1]])];
+    }
+  }
+  function tableEl(v) {
+    const [head, rows] = tableData(v);
+    const t = el('table', { class: 'viz-table' });
+    const cap = t.createCaption(); cap.textContent = v.title; cap.className = 'sr-only';
+    const hr = t.createTHead().insertRow();
+    head.forEach(h => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = h; hr.appendChild(th); });
+    const tb = t.createTBody();
+    rows.forEach(r => {
+      const row = tb.insertRow();
+      r.forEach((c, i) => { const td = row.insertCell(); td.textContent = c; if (i && v.type !== 'stats') td.className = 'num'; });
+    });
+    const wrap = el('div', { class: 'table-scroll' });
+    wrap.appendChild(t);
+    return wrap;
+  }
+
+  function initChart(box) {
+    const views = CHARTS[box.dataset.chart];
+    if (!views) return;
+    const keys = Object.keys(views);
+    box.innerHTML = `
+      <div class="chart-header">
+        <span class="chart-title"></span>
+        <div class="chart-actions">
+          <div class="mini-toggle-group" role="group" aria-label="Chart view"></div>
+          <button type="button" class="mini-btn tbl-btn" aria-pressed="false" title="Show the data as a table">Table</button>
+        </div>
+      </div>
+      <div class="chart-body"></div>
+      <p class="chart-note" hidden></p>`;
+    const group = $('.mini-toggle-group', box), titleEl = $('.chart-title', box);
+    const body = $('.chart-body', box), noteEl = $('.chart-note', box), tblBtn = $('.tbl-btn', box);
+    let current = keys[0], tableMode = false;
+
+    const show = key => {
+      current = key;
+      const v = views[key];
+      titleEl.textContent = v.title;
+      hideTip();
+      if (tableMode) body.replaceChildren(tableEl(v));
+      else {
+        body.innerHTML = renderView(v);
+        bindTips(body);
+        if (v.type === 'donut') wireDonut(body, v);
+      }
+      noteEl.textContent = v.note || '';
+      noteEl.hidden = !v.note;
+      $$('.mini-btn', group).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === key)));
+      refreshBars(box);
+    };
+
+    if (keys.length > 1) {
+      keys.forEach(k => {
+        const b = el('button', { class: 'mini-btn', type: 'button', 'data-view': k, 'aria-pressed': 'false' });
+        b.textContent = views[k].button;
+        b.addEventListener('click', () => show(k));
+        group.appendChild(b);
+      });
+    }
+    tblBtn.addEventListener('click', () => {
+      tableMode = !tableMode;
+      tblBtn.setAttribute('aria-pressed', String(tableMode));
+      show(current);
+    });
+    show(current);
+    if (io) io.observe(box);
+  }
+
+  /* =========================================================
+     SQL STEPPERS
+  ========================================================= */
+  function initStepper(box) {
+    const steps = STEPPERS[box.dataset.stepper];
+    if (!steps) return;
+    box.innerHTML = `
+      <div class="stepper-controls" role="group" aria-label="Pipeline steps"></div>
+      <pre class="sql-code-view" tabindex="0" aria-label="SQL code"></pre>
+      <div class="step-result-banner" role="status"></div>
+      <div class="stepper-nav">
+        <button type="button" class="mini-btn" data-dir="-1">← Prev</button>
+        <button type="button" class="mini-btn" data-dir="1">Next →</button>
+      </div>`;
+    const controls = $('.stepper-controls', box), codeEl = $('.sql-code-view', box), resEl = $('.step-result-banner', box);
+    let current = 0;
+    const go = i => {
+      current = (i + steps.length) % steps.length;
+      codeEl.innerHTML = highlightSql(steps[current].code);
+      resEl.textContent = steps[current].res;
+      $$('.step-pill', controls).forEach((p, j) => p.setAttribute('aria-pressed', String(j === current)));
+    };
+    steps.forEach((s, i) => {
+      const p = el('button', { class: 'step-pill', type: 'button', 'aria-pressed': 'false' });
+      p.textContent = s.label;
+      p.addEventListener('click', () => go(i));
+      controls.appendChild(p);
+    });
+    $$('.stepper-nav .mini-btn', box).forEach(b => b.addEventListener('click', () => go(current + Number(b.dataset.dir))));
+    go(0);
+  }
+
+  /* =========================================================
+     EVENT-SCHEDULER SIMULATION (MySQL automation project)
+  ========================================================= */
+  function initSim(box) {
+    const ROWS = 32292, LAT = 0.407, CYCLE = 120, RC = 2 * Math.PI * 50;
+    box.innerHTML = `
+      <div class="chart-header">
+        <span class="chart-title">Event scheduler — simulated runs of <code>run_data_cleaning</code></span>
+        <div class="chart-actions">
+          <button type="button" class="mini-btn sim-play" aria-pressed="false">Pause</button>
+          <div class="mini-toggle-group" role="group" aria-label="Simulation speed">
+            <button type="button" class="mini-btn" data-speed="60" aria-pressed="true">Fast ×60</button>
+            <button type="button" class="mini-btn" data-speed="1" aria-pressed="false">Real time</button>
+          </div>
+        </div>
+      </div>
+      <div class="sched">
+        <svg class="sched-ring" viewBox="0 0 120 120" role="img" aria-label="Countdown to the next scheduled run">
+          <circle cx="60" cy="60" r="50" class="ring-track"/>
+          <circle cx="60" cy="60" r="50" class="ring-prog" transform="rotate(-90 60 60)" stroke-dasharray="${RC}" stroke-dashoffset="${RC}"/>
+          <text x="60" y="62" text-anchor="middle" class="ring-num">2:00</text>
+          <text x="60" y="80" text-anchor="middle" class="ring-lbl">next run</text>
+        </svg>
+        <div>
+          <div class="sim-stats">
+            <div><span class="sim-n" data-k="runs">0</span><span>Runs completed</span></div>
+            <div><span class="sim-n" data-k="rows">0</span><span>Rows processed</span></div>
+            <div><span class="sim-n">${LAT}s</span><span>Measured run time</span></div>
+          </div>
+          <ol class="sim-log" aria-live="polite" aria-label="Run log"></ol>
+        </div>
+      </div>
+      <p class="chart-note">Simulation of the 2-minute schedule using the project’s measured figures (32,292 rows, 0.407 s per run). Not connected to a live database.</p>`;
+
+    const prog = $('.ring-prog', box), num = $('.ring-num', box), log = $('.sim-log', box);
+    const nRuns = $('[data-k="runs"]', box), nRows = $('[data-k="rows"]', box), playBtn = $('.sim-play', box);
+    const start = Date.now();
+    let speed = 60, running = true, simT = 0, runs = 0, last = performance.now();
+
+    const clock = s => new Date(start + s * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const run = at => {
+      runs++;
+      const li = document.createElement('li');
+      li.textContent = `${clock(at)}  CALL Copy_of_Data() → ${ROWS.toLocaleString()} rows · ${LAT}s`;
+      log.prepend(li);
+      while (log.children.length > 5) log.lastElementChild.remove();
+      nRuns.textContent = runs.toLocaleString();
+      nRows.textContent = (runs * ROWS).toLocaleString();
+    };
+    run(0);
+
+    const tick = now => {
+      const dt = Math.min((now - last) / 1000, 0.5);
+      last = now;
+      if (running && box.offsetParent !== null && !document.hidden) {
+        const before = Math.floor(simT / CYCLE);
+        simT += dt * speed;
+        const after = Math.floor(simT / CYCLE);
+        for (let k = before + 1; k <= after; k++) run(k * CYCLE);
+      }
+      const into = simT % CYCLE, left = CYCLE - into;
+      prog.style.strokeDashoffset = String(RC * (1 - into / CYCLE));
+      num.textContent = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    playBtn.addEventListener('click', () => {
+      running = !running;
+      playBtn.textContent = running ? 'Pause' : 'Play';
+      playBtn.setAttribute('aria-pressed', String(!running));
+    });
+    $$('[data-speed]', box).forEach(b => b.addEventListener('click', () => {
+      speed = Number(b.dataset.speed);
+      $$('[data-speed]', box).forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    }));
+  }
+
+  /* =========================================================
+     ER DIAGRAM + SCHEMA EXPLORER (Greenfield Academy)
+  ========================================================= */
+  function initSchema(box) {
+    const schema = SCHEMAS[box.dataset.schema];
+    if (!schema) return;
+    const names = Object.keys(schema);
+    const NW = 150, NH = 54;
+    const fkTarget = c => Array.isArray(c) && c[1] === 'fk' ? c[0].split('→')[1].trim() : null;
+    const edges = names.flatMap(n => schema[n].cols.map(fkTarget).filter(Boolean).map(t => [n, t]));
+    const center = n => [ERD_LAYOUT[n][0] + NW / 2, ERD_LAYOUT[n][1] + NH / 2];
+
+    const edgeSvg = edges.map(([a, b]) => {
+      const [x1, y1] = center(a), [x2, y2] = center(b);
+      return `<line class="erd-edge" data-a="${esc(a)}" data-b="${esc(b)}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    }).join('');
+    const nodeSvg = names.map(n => {
+      const [x, y] = ERD_LAYOUT[n];
+      return `<g class="erd-node" data-table="${esc(n)}" tabindex="0" role="button" aria-pressed="false">
+        <rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="10"/>
+        <text x="${x + NW / 2}" y="${y + 23}" text-anchor="middle" class="erd-name">${esc(n)}</text>
+        <text x="${x + NW / 2}" y="${y + 41}" text-anchor="middle" class="erd-sub">${esc(schema[n].sub)}</text>
+      </g>`;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="chart-header">
+        <span class="chart-title">Entity-relationship diagram — click a table to see its columns and links</span>
+      </div>
+      <svg class="erd-svg" viewBox="0 0 915 320" role="group" aria-label="Greenfield Academy ER diagram">${edgeSvg}${nodeSvg}</svg>
+      <div class="schema-grid erd-fallback" role="group" aria-label="Database tables"></div>
+      <div class="schema-detail" aria-live="polite"></div>`;
+
+    const grid = $('.schema-grid', box), detail = $('.schema-detail', box);
+    names.forEach(n => {
+      const b = el('button', { class: 'schema-node', type: 'button', 'data-table': n, 'aria-pressed': 'false' },
+        `<strong>${esc(n)}</strong><span>${esc(schema[n].sub)}</span>`);
+      grid.appendChild(b);
+    });
+
+    const select = name => {
+      const related = new Set(edges.filter(e => e.includes(name)).flat());
+      related.delete(name);
+      $$('[data-table]', box).forEach(n => {
+        n.setAttribute('aria-pressed', String(n.dataset.table === name));
+        n.classList.toggle('related', related.has(n.dataset.table));
+      });
+      $$('.erd-edge', box).forEach(e => e.classList.toggle('on', e.dataset.a === name || e.dataset.b === name));
+      const cols = schema[name].cols.map(c => {
+        const [txt, kind] = Array.isArray(c) ? c : [c, ''];
+        const suffix = kind === 'pk' ? ' (PK)' : kind === 'fk' ? ' (FK)' : '';
+        return `<code class="${kind}">${esc(txt + suffix)}</code>`;
+      }).join(' ');
+      const rel = related.size ? `<p>Linked tables: ${esc([...related].join(', '))}</p>` : '';
+      detail.innerHTML = `<strong>${esc(name)}</strong> ${cols}${schema[name].note ? `<p>${esc(schema[name].note)}</p>` : ''}${rel}`;
+    };
+
+    $$('[data-table]', box).forEach(n => {
+      n.addEventListener('click', () => select(n.dataset.table));
+      if (n.tagName.toLowerCase() === 'g') {
+        n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n.dataset.table); } });
+      }
+    });
+    select(names[0]);
+  }
+
+  /* =========================================================
+     TABS (ARIA tablist with arrow-key support)
+  ========================================================= */
+  function initTabs(card, idx) {
+    const tabs = $$('.w-tab', card), list = $('.workspace-tabs', card);
+    if (!tabs.length) return;
+    list.setAttribute('role', 'tablist');
+    tabs.forEach((tab, i) => {
+      const panel = $(`#${tab.dataset.tab}`, card);
+      tab.id = tab.id || `tab-${idx}-${i}`;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+    });
+    const activate = (i, focus) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        $(`#${t.dataset.tab}`, card).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      $$('[data-chart]', $(`#${tabs[i].dataset.tab}`, card)).forEach(refreshBars);
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(i));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activate((i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length, true);
+        } else if (e.key === 'Home') { e.preventDefault(); activate(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs.length - 1, true); }
+      });
+    });
+    activate(0);
+  }
+
+  /* =========================================================
+     FILTER + SEARCH
+  ========================================================= */
+  const cards = $$('.project-card');
+  const filterBtns = $$('.filter-btn');
+  const searchInput = $('#projectSearch');
+  const clearBtn = $('#searchClear');
+  const meta = $('#resultsMeta');
+  const empty = $('#emptyState');
+  let activeCategory = 'all';
+
+  cards.forEach((c, i) => { c.id = c.id || `project-${i + 1}`; });
+
+  function buildIndex() {
+    cards.forEach(card => {
+      const extra = [];
+      $$('[data-chart]', card).forEach(b => Object.values(CHARTS[b.dataset.chart] || {}).forEach(v => extra.push(JSON.stringify(v))));
+      $$('[data-stepper]', card).forEach(b => (STEPPERS[b.dataset.stepper] || []).forEach(s => extra.push(s.label, s.code)));
+      $$('[data-schema]', card).forEach(b => extra.push(JSON.stringify(SCHEMAS[b.dataset.schema] || {})));
+      card._index = [card.textContent, card.dataset.keywords || '', card.dataset.category, ...extra].join(' ').toLowerCase();
+    });
+  }
+
+  function updateCounts() {
+    filterBtns.forEach(btn => {
+      const f = btn.dataset.filter;
+      const n = f === 'all' ? cards.length : cards.filter(c => c.dataset.category === f).length;
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent.trim();
+      btn.innerHTML = `${esc(btn.dataset.label)} <span class="count">${n}</span>`;
+    });
+    $('#projectTotal').textContent = cards.length;
+  }
+
+  function filterProjects() {
+    const terms = searchInput.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach(card => {
+      const catMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+      const textMatch = terms.every(t => card._index.includes(t));
+      card.hidden = !(catMatch && textMatch);
+      if (!card.hidden) shown++;
+    });
+    clearBtn.hidden = !searchInput.value;
+    empty.hidden = shown > 0;
+    meta.textContent = (terms.length || activeCategory !== 'all') ? `Showing ${shown} of ${cards.length} projects` : '';
+  }
+
+  function setCategory(cat) {
+    activeCategory = cat;
+    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
+    filterProjects();
+  }
+
+  const scrollOpts = { behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' };
+
+  function goToProject(i) {
+    const card = cards[i];
+    if (card.hidden) { searchInput.value = ''; setCategory('all'); }
+    card.scrollIntoView(scrollOpts);
+    card.classList.remove('flash');
+    void card.offsetWidth;
+    card.classList.add('flash');
+  }
+
+  filterBtns.forEach(btn => btn.addEventListener('click', () => setCategory(btn.dataset.filter)));
+  let debounce;
+  searchInput.addEventListener('input', () => { clearTimeout(debounce); debounce = setTimeout(filterProjects, 120); });
+  searchInput.addEventListener('keydown', e => { if (e.key === 'Escape') { searchInput.value = ''; filterProjects(); } });
+  clearBtn.addEventListener('click', () => { searchInput.value = ''; filterProjects(); searchInput.focus(); });
+  $('#resetFilters').addEventListener('click', () => { searchInput.value = ''; setCategory('all'); });
+
+  $$('.tech-chip').forEach(chip => chip.addEventListener('click', () => {
+    searchInput.value = chip.textContent.replace(/\(.*?\)/g, '').trim();
+    setCategory('all');
+    $('.controls-bar').scrollIntoView({ behavior: scrollOpts.behavior, block: 'center' });
+  }));
+
+  /* =========================================================
+     PORTFOLIO OVERVIEW DASHBOARD
+  ========================================================= */
+  function initOverview() {
+    const donutBox = $('#ovDonut'), matrixBox = $('#ovMatrix');
+    if (!donutBox || !matrixBox) return;
+
+    // Category donut (click a slice to filter the projects)
+    const counts = CATS.map(([k]) => PROJECTS.filter(p => p.cat === k).length);
+    const v = {
+      title: 'Projects by category',
+      center: { value: String(PROJECTS.length), label: 'Projects' },
+      items: CATS.map(([, label], i) => [label, counts[i], `${counts[i]} project${counts[i] === 1 ? '' : 's'}`, String(counts[i])])
+    };
+    donutBox.innerHTML = `<div class="chart-header"><span class="chart-title">Projects by category</span>
+      <span class="chart-hint">Click a slice to filter</span></div>${donutHTML(v)}`;
+    bindTips(donutBox);
+    wireDonut(donutBox, v, i => {
+      searchInput.value = '';
+      setCategory(CATS[i][0]);
+      $('#projectsGrid').scrollIntoView(scrollOpts);
+    });
+
+    // Skills matrix (click a project to jump to it)
+    const used = SKILLS.map(([s]) => PROJECTS.filter(p => p.skills.includes(s)).length);
+    const head = SKILLS.map(([full, short]) => `<th scope="col" title="${esc(full)}">${esc(short)}</th>`).join('');
+    const rows = PROJECTS.map((p, i) => `<tr>
+      <th scope="row"><button type="button" class="matrix-proj" data-idx="${i}">
+        <i class="swatch" style="background:${catColor(p.cat)}"></i>${esc(p.short)}</button></th>
+      ${SKILLS.map(([s]) => {
+        const on = p.skills.includes(s);
+        return `<td><span class="dot${on ? ' on' : ''}" ${on ? `style="background:${catColor(p.cat)}" tabindex="0" data-tip-v="${esc(s)}" data-tip-l="${esc(p.short)}" data-tip-c="${catColor(p.cat)}"` : ''}></span><span class="sr-only">${on ? 'Yes' : 'No'}</span></td>`;
+      }).join('')}
+    </tr>`).join('');
+    const foot = used.map((n, i) => `<td data-tip-v="${n} project${n === 1 ? '' : 's'}" data-tip-l="${esc(SKILLS[i][0])}" tabindex="0">${n}</td>`).join('');
+
+    matrixBox.innerHTML = `<div class="chart-header"><span class="chart-title">Skills used in each project</span>
+      <span class="chart-hint">Click a project to jump to it</span></div>
+      <div class="table-scroll"><table class="matrix">
+        <caption class="sr-only">Skills used in each project</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Project</span></th>${head}</tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><th scope="row">Projects using it</th>${foot}</tr></tfoot>
+      </table></div>`;
+    bindTips(matrixBox);
+    $$('.matrix-proj', matrixBox).forEach(b => b.addEventListener('click', () => goToProject(Number(b.dataset.idx))));
+  }
+
+  /* =========================================================
+     BOOT
+  ========================================================= */
+  $$('[data-chart]').forEach(initChart);
+  $$('[data-stepper]').forEach(initStepper);
+  $$('[data-sim]').forEach(initSim);
+  $$('[data-schema]').forEach(initSchema);
+  cards.forEach(initTabs);
+  buildIndex();
+  updateCounts();
+  filterProjects();
+  initOverview();
+
+  // Links such as projects.html#festman open and highlight that project
+  function openFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const i = cards.findIndex(c => c.id === id);
+    if (i >= 0) setTimeout(() => goToProject(i), 150);
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+  $('#year').textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
